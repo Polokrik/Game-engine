@@ -6,7 +6,7 @@ const PAGE = 'file:///home/user/game-engine/atelier/atelier-jeux.html';
   const errs=[]; const p = await ctx.newPage(); p.on('pageerror',e=>errs.push('PAGE '+e.message));
   // instrumente Audio pour suivre les pistes : volume, boucle, lecture
   await p.addInitScript(() => { window.__A=[]; const O=window.Audio; window.Audio=function(s){ const a=new O(s); a.__len=String(s||'').length; window.__A.push(a); return a; }; window.Audio.prototype=O.prototype; });
-  await p.goto(PAGE); await p.waitForTimeout(1500);
+  await p.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p.goto(PAGE); await p.waitForTimeout(1500);
   const sc = p.locator('#scene');
   const amb = () => p.evaluate(()=>{ const a=window.__A.filter(x=>x.loop); return a.length?{n:a.length,paused:a[0].paused,vol:+a[0].volume.toFixed(2),loop:a[0].loop}:null; });
   await p.click('#tab-sons');

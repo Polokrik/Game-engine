@@ -80,4 +80,4 @@ Limites actuelles :
 - Les polices Office ne s'affichent que si elles sont installées sur le poste du joueur.
 - Un jeu exporté est une copie figée : pour le modifier, il faut le modifier dans l'Atelier (à partir du fichier d'édition `.json`), le ré-exporter et remplacer le fichier.
 
-**Pas encore disponibles** (tu peux les mentionner comme « à venir », jamais comme utilisables) : tri de cartes, ordonnancement d'étapes, association, repérage d'erreurs sur image, scénario à choix, dialogue, enquête, escape game.
+**Pas encore disponibles** (tu peux les mentionner comme « à venir », jamais comme utilisables) : tri de cartes, ordonnancement d'étapes, association, repérage d'erreurs sur image, scénario à choix, **cas pratiques** (situation, plusieurs bonnes propositions, conséquence de chaque erreur, « Et si… ? »), **récit à décisions** (histoire en scènes avec choix et conséquences), dialogue, enquête, escape game.

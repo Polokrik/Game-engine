@@ -208,6 +208,11 @@ Le SCORM propre au jeu n'est plus une priorité : Rise assure le suivi du module
 - [ ] Champs « conséquence » et « règle à retenir » dans le contenu (feedback à 4 niveaux).
 - [ ] Interface multilingue (si besoin confirmé).
 - [ ] Mécaniques : Tri, Ordre, Association, Spot the Risk, scénario à choix.
+- [ ] **Prochain jeu : « Cas pratiques »** (modèle Le Bon Pli : situation, N bonnes propositions sur M, conséquence de chaque erreur, règle, « Et si… ? »). Analyse dans `docs/modeles-externes.md`.
+- [ ] Tester un jeu livré en **paquet SCORM autonome** dans le LMS (à partir du paquet du Bon Pli) : si le score remonte, ajouter « Exporter en SCORM » à l'Atelier.
+- [ ] Récit à décisions (variante V1 de Cloud Panic), après « Cas pratiques ».
+- [x] Premier contact pour un novice : fenêtre « 4 étapes » au premier lancement (et bouton « Comment ça marche ? »), onglet Questions en premier, bulles d'aide sur les boutons, avertissement quand la page ne garde rien (SharePoint).
+- [ ] **Tester l'Atelier lui-même déposé sur SharePoint** : les boutons « Enregistrer » et « Exporter » téléchargent-ils un fichier ? Simulation : dans un cadre isolé sans l'autorisation de téléchargement, rien ne se télécharge.
 
 **Qualité et droits**
 - [ ] Faire valider par le juridique interne l'usage des sons du prototype, ou les remplacer par des sons libres de droits.
@@ -298,3 +303,4 @@ Rapport complet : [`recherche/deep-research-serious-games-b2b.md`](recherche/dee
 | 2026-11-27 (suite) | Test de l'envoi en dossier sur SharePoint : même blocage du stockage. **Décision : on renonce à la persistance des scores et records sur SharePoint** ; le jeu garde un tableau valable le temps d'une visite. On passe au sujet suivant |
 | 2026-11-27 (qualité) | **Contrôle qualité dans l'éditeur** : 12 règles automatiques sur la forme (info clé, négations, réponses identiques ou trop longues, thèmes trop petits, indices qui donnent la réponse…), en conseils non bloquants, pour des auteurs qui ne sont pas pédagogues |
 | 2026-11-27 (musique) | **Musique d'ambiance** (option, onglet Sons) : piste en boucle à faible volume, bouton « Musique » distinct du bouton « Son », atténuation automatique pendant les effets (réglable), fondus d'entrée et de sortie. Piste d'exemple générée pour le projet, donc libre de droits ; aucune musique n'est activée par défaut |
+| 2026-12-18 | Tests terrain plutôt bons. **Deux modèles externes analysés** (Le Bon Pli, Cloud Panic) : prochain jeu recommandé « Cas pratiques », Cloud Panic décliné en 3 variantes (récit à décisions, simulation à jauges, sur mesure), export SCORM autonome à tester. **Parcours novice simulé** et corrigé : fenêtre « 4 étapes », onglet Questions en premier, alerte quand la page ne garde rien et que les téléchargements peuvent être bloqués |

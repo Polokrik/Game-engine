@@ -1,7 +1,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {
-  const body = fs.readFileSync('/home/user/atelier-quiz/index.html','utf8');
+  const body = fs.readFileSync('/home/user/game-engine/atelier/atelier-jeux.html','utf8');
   fs.writeFileSync('page.html','<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body>'+body+'</body></html>');
   const b = await chromium.launch({ args:['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport:{width:1400,height:1000} });
@@ -13,7 +13,7 @@ const fs = require('fs');
   });
   const p = await ctx.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+e.message)); p.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text())});
-  await p.goto('file://'+process.cwd()+'/page.html'); await p.waitForTimeout(1500);
+  await p.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p.goto('file://'+process.cwd()+'/page.html'); await p.waitForTimeout(1500);
   const noms = await p.evaluate(()=>Object.fromEntries(Object.entries(SONS_DEFAUT).map(([k,v])=>[v.src.length,k])));
   const plays = async () => (await p.evaluate(()=>window.__log)).filter(x=>x.e==='play').map(x=>noms[x.len]||('?'+x.len));
   const reset = () => p.evaluate(()=>{window.__log=[]});
@@ -82,12 +82,12 @@ const fs = require('fs');
   await p.click('#tab-sons'); await p.waitForTimeout(300);
   await p.screenshot({path:'m_sons.png'});
   await p.locator('#liste-sons button[data-action=choisir]').nth(1).click().catch(()=>{});
-  await p.setInputFiles('#fichier-son','/home/user/atelier-quiz/sons/wrong_millionaire.mp3'); await p.waitForTimeout(800);
+  await p.setInputFiles('#fichier-son','/home/user/game-engine/atelier/sons/wrong_millionaire.mp3'); await p.waitForTimeout(800);
   console.log('I remplace correct:', await p.evaluate(()=>cfg.sons.pistes.correct.nom+' '+cfg.sons.pistes.correct.duree));
   await p.click('#liste-sons .bloc >> nth=1 >> button[data-action=retirer]');
   console.log('I apres retrait:', await p.evaluate(()=>Object.keys(cfg.sons.pistes).join(',')));
   await p.click('#btn-pack'); console.log('I pack:', await p.evaluate(()=>Object.keys(cfg.sons.pistes).length), await p.textContent('#sons-poids'));
-  await p.setInputFiles('#fichier-son','/home/user/atelier-quiz/index.html'); await p.waitForTimeout(300); // pas un son (cle cible deja posee)
+  await p.setInputFiles('#fichier-son','/home/user/game-engine/atelier/atelier-jeux.html'); await p.waitForTimeout(300); // pas un son (cle cible deja posee)
   console.log('I toast non-son:', await p.textContent('#toast'));
   await p.click('#btn-sons-vider'); await p.click('#btn-sons-vider');
   console.log('I vider:', await p.evaluate(()=>Object.keys(cfg.sons.pistes).length), await p.textContent('#sons-poids'));
@@ -102,7 +102,7 @@ const fs = require('fs');
   fs.writeFileSync('export3.html', html); console.log('J export Ko', Math.round(html.length/1024));
   const p2 = await ctx.newPage(); p2.on('pageerror',e=>errs.push('EXPORT '+e.message));
   await p2.setViewportSize({width:1200,height:800});
-  await p2.goto('file://'+process.cwd()+'/export3.html'); await p2.waitForTimeout(300);
+  await p2.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p2.goto('file://'+process.cwd()+'/export3.html'); await p2.waitForTimeout(300);
   await p2.screenshot({path:'n_export.png'});
   await p2.click('text=Commencer avec le son'); await p2.waitForTimeout(300);
   const lg = (await p2.evaluate(()=>window.__log)).filter(x=>x.e==='play').length;

@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport:{width:1400,height:1000} });
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-  await p.goto('file:///home/user/game-engine/atelier/atelier-jeux.html'); await p.waitForTimeout(1300);
+  await p.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p.goto('file:///home/user/game-engine/atelier/atelier-jeux.html'); await p.waitForTimeout(1300);
   await p.click('#tab-questions');
   const panneau = async () => (await p.locator('#controle-qualite').innerText()).replace(/\n+/g, ' | ');
   console.log('1. QUIZ, exemple livré :', await panneau());

@@ -6,7 +6,7 @@ const PAGE = 'file:///home/user/game-engine/atelier/atelier-jeux.html';
   const ctx = await b.newContext({ viewport:{width:1400,height:1000}, acceptDownloads:true });
   const errs=[];
   const p = await ctx.newPage(); p.on('pageerror',e=>errs.push('PAGE '+e.message));
-  await p.goto(PAGE); await p.waitForTimeout(1500);
+  await p.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p.goto(PAGE); await p.waitForTimeout(1500);
   const sc = p.locator('#scene');
   const txt = async (s) => ((await sc.locator(s).first().textContent()) || '').trim();
   const liste = async () => sc.locator('.qz-scores-li').allTextContents();
@@ -76,7 +76,7 @@ const PAGE = 'file:///home/user/game-engine/atelier/atelier-jeux.html';
   }
   console.log('G. export champion Ko:', Math.round(await exporter('champion','exp_champion.html')/1024));
   const q = await ctx.newPage(); q.on('pageerror',e=>errs.push('EXPORT '+e.message));
-  await q.goto('file://'+process.cwd()+'/exp_champion.html'); await q.waitForTimeout(300);
+  await q.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await q.goto('file://'+process.cwd()+'/exp_champion.html'); await q.waitForTimeout(300);
   console.log('G. accueil, tableau activé mais vide -> section (invitation « soyez le premier »):', await q.locator('.qz-scores').count());
   await jouerChampion(q); await q.waitForTimeout(200);
   await q.locator('.qz-nom-saisie').fill('RIK'); await q.locator('text=Enregistrer mon score').click(); await q.waitForTimeout(200);
@@ -99,7 +99,7 @@ const PAGE = 'file:///home/user/game-engine/atelier/atelier-jeux.html';
   console.log('H. export quiz Ko:', Math.round(await exporter('quiz','exp_quiz.html')/1024));
   const r = await ctx.newPage(); r.on('pageerror',e=>errs.push('QUIZ-BLOQUÉ '+e.message));
   await r.addInitScript(()=>{ Object.defineProperty(window,'localStorage',{ get(){ throw new Error('stockage bloqué'); } }); });
-  await r.goto('file://'+process.cwd()+'/exp_quiz.html'); await r.waitForTimeout(300);
+  await r.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await r.goto('file://'+process.cwd()+'/exp_quiz.html'); await r.waitForTimeout(300);
   await r.click('text=Commencer sans le son');
   for (let k = 0; k < 10; k++) {
     const e = ((await r.textContent('.qz-enonce')) || '').trim();

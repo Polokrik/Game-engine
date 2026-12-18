@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const wrap = (b) => '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style></head><body>'+b+'</body></html>';
 (async () => {
-  fs.writeFileSync('page.html', wrap(fs.readFileSync('/home/user/atelier-quiz/index.html','utf8')));
+  fs.writeFileSync('page.html', wrap(fs.readFileSync('/home/user/game-engine/atelier/atelier-jeux.html','utf8')));
   fs.writeFileSync('page_v4.html', wrap(fs.readFileSync('/home/user/game-engine/atelier/atelier-jeux.html','utf8')));
   const b = await chromium.launch({ args:['--autoplay-policy=no-user-gesture-required'] });
   const ctx = await b.newContext({ viewport:{width:1400,height:1000}, acceptDownloads:true });
@@ -13,7 +13,7 @@ const wrap = (b) => '<!doctype html><html><head><meta charset=utf8><meta name=vi
   });
   const p = await ctx.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+e.message)); p.on('console',m=>{if(m.type()==='error')errs.push('CONSOLE '+m.text())});
-  await p.goto('file://'+process.cwd()+'/page.html'); await p.waitForTimeout(1500);
+  await p.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p.goto('file://'+process.cwd()+'/page.html'); await p.waitForTimeout(1500);
   const noms = await p.evaluate(()=>{ const o={}; for (const pk of [SONS_DEFAUT,SONS_QPUC]) for (const [k,v] of Object.entries(pk)) o[v.src.length]=k; return o; });
   const plays = async () => (await p.evaluate(()=>window.__log)).map(x=>noms[x.len]||('?'+x.len));
   const reset = () => p.evaluate(()=>{window.__log=[]});
@@ -171,7 +171,7 @@ const wrap = (b) => '<!doctype html><html><head><meta charset=utf8><meta name=vi
   fs.writeFileSync('export_champion.html', html); console.log('6. export Ko', Math.round(html.length/1024));
   const p2 = await ctx.newPage(); p2.on('pageerror',e=>errs.push('EXPORT '+e.message)); p2.on('console',m=>{if(m.type()==='error')errs.push('EXPORT-CONSOLE '+m.text())});
   await p2.setViewportSize({width:1200,height:800});
-  await p2.goto('file://'+process.cwd()+'/export_champion.html'); await p2.waitForTimeout(300);
+  await p2.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p2.goto('file://'+process.cwd()+'/export_champion.html'); await p2.waitForTimeout(300);
   await p2.screenshot({path:'e_export.png'});
   await p2.click('text=Commencer sans le son');
   await p2.click('text=C\'est parti');
@@ -195,14 +195,14 @@ const wrap = (b) => '<!doctype html><html><head><meta charset=utf8><meta name=vi
   // ---- 7. reprise d'un brouillon de la version precedente
   const p3 = await ctx.newPage(); p3.on('pageerror',e=>errs.push('V4 '+e.message));
   await p3.evaluate(()=>{}).catch(()=>{});
-  await p3.goto('file://'+process.cwd()+'/page_v4.html'); await p3.waitForTimeout(1200);
+  await p3.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p3.goto('file://'+process.cwd()+'/page_v4.html'); await p3.waitForTimeout(1200);
   await p3.evaluate(()=>{ localStorage.removeItem('atelier-quiz-brouillon-v1'); });
   await p3.reload(); await p3.waitForTimeout(800);
   await p3.click('#tab-questions'); await p3.locator('#liste-questions .q >> nth=0 >> summary').click();
   await p3.fill('#liste-questions .q >> nth=0 >> textarea >> nth=0', 'Quelle méthode de révision ancre le mieux un contenu dans la mémoire à long terme ? (brouillon)');
   await p3.waitForTimeout(900);
   const p4 = await ctx.newPage(); p4.on('pageerror',e=>errs.push('MIGR '+e.message));
-  await p4.goto('file://'+process.cwd()+'/page.html'); await p4.waitForTimeout(1200);
+  await p4.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p4.goto('file://'+process.cwd()+'/page.html'); await p4.waitForTimeout(1200);
   console.log('7. migration:', await p4.evaluate(()=>JSON.stringify({ jeu: cfg.jeu, exemple: cfg.meta.exemple, trouve: cfg.trouve.length, q0: cfg.questions[0].enonce.slice(-12), theme0: cfg.questions[0].theme, sons: Object.keys(cfg.sons.pistes).length })));
 
   console.log('errs', errs);

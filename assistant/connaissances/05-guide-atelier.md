@@ -6,10 +6,10 @@ Version 0.2 · 2026-11-26 · **À consulter quand la personne demande comment cr
 Un outil interne qui crée des jeux de connaissances en HTML. L'auteur saisit ou importe son contenu, règle l'habillage, joue l'aperçu, puis exporte **un fichier HTML autonome**. Adresse de l'Atelier : `[à compléter]`.
 
 ## [ATEL-2] Créer un jeu en 8 étapes
-1. **Ouvrir l'Atelier.** En haut, choisir le **Type de jeu** : Quiz à paliers ou Champion solo.
-2. **Identité visuelle** (premier onglet) : titre, phrase d'accroche, message de fin ; couleurs (palettes prêtes ou codes hexadécimaux, et palettes de marque enregistrables) ; police ; logo (2 Mo au maximum).
-3. **Questions** (deuxième onglet) : saisir les questions une par une, ou importer un fichier Excel ([ATEL-3]). Un panneau « Contrôle qualité » et des pastilles orange signalent des conseils sur la forme : info clé manquante, négation dans l'énoncé, réponses identiques, bonne réponse nettement plus longue, thème trop petit… Ce sont des conseils, ils ne bloquent pas l'export.
-4. **Règles** (troisième onglet) : les règles du jeu choisi ([ATEL-4]).
+1. **Ouvrir l'Atelier.** Une fenêtre « 4 étapes » s'ouvre au premier lancement (on la revoit avec « Comment ça marche ? ») : choisir le jeu (Quiz à paliers ou Champion solo), puis « Commencer mon jeu » (page vide) ou « Découvrir avec l'exemple ». Le **Type de jeu** se change aussi en haut de l'écran.
+2. **Identité visuelle** (troisième onglet) : titre, phrase d'accroche, message de fin ; couleurs (palettes prêtes ou codes hexadécimaux, et palettes de marque enregistrables) ; police ; logo (2 Mo au maximum).
+3. **Questions** (premier onglet) : saisir les questions une par une, ou importer un fichier Excel ([ATEL-3]). Un panneau « Contrôle qualité » et des pastilles orange signalent des conseils sur la forme : info clé manquante, négation dans l'énoncé, réponses identiques, bonne réponse nettement plus longue, thème trop petit… Ce sont des conseils, ils ne bloquent pas l'export.
+4. **Règles** (deuxième onglet) : les règles du jeu choisi ([ATEL-4]).
 5. **Sons** (quatrième onglet) : activer ou non les sons, régler le volume, remplacer un son par un autre fichier. **Scores** (cinquième onglet) : activer le tableau des scores si le jeu est hébergé sur SharePoint ([ATEL-5]).
 6. **Aperçu** : à droite de l'écran ; c'est le vrai jeu, on peut y jouer. Le menu « Afficher » saute à un écran précis.
 7. **Enregistrer l'édition** : télécharge un fichier `.json` qui permet de **reprendre le travail** plus tard. **À conserver : le fichier HTML exporté ne se modifie pas dans l'Atelier.**
@@ -60,4 +60,5 @@ Un tableau fourni par l'assistant se copie dans la feuille du modèle, en gardan
 - **Les sons ne partent pas tout seuls** : normal, le navigateur exige un clic ; le jeu propose « Commencer avec le son ».
 - **Les records ou le tableau des scores ont disparu** : ils sont gardés dans le navigateur du joueur. Causes : l'hébergement bloque le stockage (le jeu affiche alors « Les scores ne sont pas conservés ici »), ou le joueur a vidé son navigateur ou changé de poste. Si l'avertissement est affiché, essayer un autre mode d'hébergement ou renoncer au tableau des scores.
 - **L'aperçu est vide** : ouvrir le bon fichier de l'Atelier ; `[à compléter : procédure de dépannage]`.
+- **« Enregistrer » ou « Exporter » ne téléchargent rien, ou un bandeau dit que le travail n'est pas gardé** : l'Atelier est ouvert dans une page qui bloque le stockage ou les téléchargements (cas possible sur SharePoint). Télécharger le fichier de l'Atelier et l'ouvrir depuis son ordinateur. `[à confirmer : comportement réel sur SharePoint]`.
 - **Qui est responsable ?** L'auteur du jeu : contenu, info clé, mise à jour.

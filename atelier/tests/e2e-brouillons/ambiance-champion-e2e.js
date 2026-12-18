@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
   const b = await chromium.launch({ args:['--autoplay-policy=no-user-gesture-required'] });
   const p = await (await b.newContext({ viewport:{width:1400,height:1000} })).newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.addInitScript(() => { window.__A=[]; const O=window.Audio; window.Audio=function(s){ const a=new O(s); window.__A.push(a); return a; }; window.Audio.prototype=O.prototype; });
-  await p.goto('file:///home/user/game-engine/atelier/atelier-jeux.html'); await p.waitForTimeout(1500);
+  await p.addInitScript(()=>{try{localStorage.setItem('atelier-accueil-vu','1')}catch(e){}}); await p.goto('file:///home/user/game-engine/atelier/atelier-jeux.html'); await p.waitForTimeout(1500);
   await p.selectOption('#f-jeu','champion').catch(async()=>{ console.log('selecteur jeu ?'); });
   await p.waitForTimeout(600);
   await p.click('#tab-sons'); await p.click('#btn-ambiance'); await p.waitForTimeout(400);

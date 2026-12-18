@@ -124,6 +124,22 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
 .apercu-tete{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
 .apercu-tete select{width:auto}
 
+#bienvenue{border:1px solid var(--trait);border-radius:14px;padding:0;max-width:min(760px,94vw);width:100%;background:var(--surface);color:var(--encre);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#bienvenue::backdrop{background:rgba(10,20,28,.55)}
+#bienvenue .bv{padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+#bienvenue h2{margin:0;font-size:22px}
+#bienvenue ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:e}
+#bienvenue ol li{counter-increment:e;background:var(--creux);border-radius:10px;padding:12px;font-size:13.5px;line-height:1.4}
+#bienvenue ol li::before{content:counter(e);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--sur-accent);font-weight:700;margin-bottom:6px}
+#bienvenue ol li b{display:block;font-size:14.5px;margin-bottom:2px}
+#bienvenue .types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bienvenue .type{justify-content:flex-start;align-items:flex-start;flex-direction:column;text-align:left;gap:4px;padding:12px 14px;font-weight:400}
+#bienvenue .type b{font-size:15px}
+#bienvenue .type[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-pale)}
+#bienvenue .pied{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+#bienvenue .note{font-size:13px;color:var(--doux);margin:0}
+@media (max-width:700px){#bienvenue ol,#bienvenue .types{grid-template-columns:1fr 1fr}}
+#alerte-stockage{margin:0}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);background:var(--encre);color:var(--fond);padding:10px 16px;border-radius:8px;font-weight:500;max-width:min(92vw,560px);z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 </style>
 
@@ -131,26 +147,52 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
   <header class="barre">
     <div class="nom">
       <h1>Atelier de jeux</h1>
-      <div class="edition-nom"><span id="nom-edition"></span><span class="badge" id="badge-exemple" hidden>Édition d'exemple</span></div>
+      <div class="edition-nom"><span id="nom-edition"></span><span class="badge" id="badge-exemple" hidden title="Ce contenu sert à découvrir l'outil : remplacez-le par le vôtre, ou cliquez sur « Nouvelle édition » pour partir d'une page vide.">Édition d'exemple</span></div>
     </div>
     <div class="actions">
       <label class="rangee type-jeu"><span class="legende">Type de jeu</span>
-        <select id="f-jeu" data-c="jeu"><option value="quiz">Quiz à paliers</option><option value="champion">Champion solo</option></select>
+        <select id="f-jeu" data-c="jeu" title="Quiz à paliers : 10 à 20 questions, une échelle de gains façon jeu télévisé. Champion solo : trois manches rapides (Sprint, Série, Trouve avant la fin)."><option value="quiz">Quiz à paliers</option><option value="champion">Champion solo</option></select>
       </label>
-      <button type="button" class="discret" id="btn-nouveau">Nouvelle édition</button>
-      <button type="button" id="btn-ouvrir">Ouvrir une édition</button>
-      <button type="button" id="btn-enregistrer">Enregistrer l'édition</button>
-      <button type="button" class="principal" id="btn-exporter">Exporter le jeu (.html)</button>
+      <button type="button" class="discret" id="btn-aide" title="Revoir les étapes pour créer un jeu">Comment ça marche ?</button>
+      <button type="button" class="discret" id="btn-nouveau" title="Repartir d'un jeu vide">Nouvelle édition</button>
+      <button type="button" id="btn-ouvrir" title="Reprendre un fichier d'édition (.json) enregistré auparavant">Ouvrir une édition</button>
+      <button type="button" id="btn-enregistrer" title="Télécharge votre fichier de travail (.json) : il permet de rouvrir et modifier ce jeu plus tard">Enregistrer l'édition</button>
+      <button type="button" class="principal" id="btn-exporter" title="Télécharge le jeu final (.html) à déposer sur SharePoint ou dans Rise. Ce fichier ne se modifie plus : gardez aussi l'édition (.json)">Exporter le jeu (.html)</button>
       <input type="file" class="cache" id="fichier-edition" accept=".json,application/json">
     </div>
   </header>
+  <div class="avis" id="alerte-stockage" hidden><strong>Votre travail n'est pas gardé automatiquement ici</strong> (page hébergée sur SharePoint ou navigateur restreint) : il disparaît si vous actualisez ou fermez la page. Cliquez régulièrement sur « Enregistrer l'édition » pour garder un fichier de travail. <span id="alerte-telechargement" hidden>Si les boutons « Enregistrer » et « Exporter » ne téléchargent rien, la page d'hébergement bloque les téléchargements : téléchargez ce fichier de l'Atelier et ouvrez-le depuis votre ordinateur.</span></div>
+
+  <dialog id="bienvenue" aria-labelledby="bv-titre">
+    <div class="bv">
+      <h2 id="bv-titre">Créez un jeu de révision en 4 étapes</h2>
+      <ol>
+        <li><b>Choisissez un jeu</b>Juste en dessous. Vous pourrez changer plus tard, en haut de l'écran.</li>
+        <li><b>Remplissez les questions</b>Une par une, ou d'un coup avec le modèle Excel (onglet Questions).</li>
+        <li><b>Testez</b>L'aperçu à droite est le vrai jeu : jouez une partie.</li>
+        <li><b>Exportez</b>« Exporter le jeu » crée un fichier .html à déposer sur SharePoint ou dans Rise.</li>
+      </ol>
+      <div>
+        <p class="note" style="margin-bottom:8px">Quel jeu voulez-vous créer ?</p>
+        <div class="types">
+          <button type="button" class="type" data-type="quiz"><b>Quiz à paliers</b><span>10 à 20 questions dans l'ordre, une échelle de gains façon jeu télévisé, des jokers. 5 à 10 minutes.</span></button>
+          <button type="button" class="type" data-type="champion"><b>Champion solo</b><span>Trois manches rapides : Sprint, Série par thème, Trouve avant la fin avec des indices. 24 questions ou plus.</span></button>
+        </div>
+      </div>
+      <p class="note"><strong>À retenir :</strong> le jeu exporté ne se modifie plus. Pour pouvoir le corriger plus tard, cliquez aussi sur « Enregistrer l'édition » : vous obtenez un fichier de travail (.json) à rouvrir ici.</p>
+      <div class="pied">
+        <button type="button" data-bv="exemple">Découvrir avec l'exemple</button>
+        <button type="button" class="principal" data-bv="vide">Commencer mon jeu</button>
+      </div>
+    </div>
+  </dialog>
 
   <main class="atelier">
     <section class="volet" aria-label="Réglages">
       <div class="onglets" role="tablist">
-        <button type="button" role="tab" id="tab-identite" data-onglet="identite">Identité visuelle</button>
         <button type="button" role="tab" id="tab-questions" data-onglet="questions">Questions <span class="compte" id="compte-questions"></span></button>
         <button type="button" role="tab" id="tab-regles" data-onglet="regles">Règles et gains</button>
+        <button type="button" role="tab" id="tab-identite" data-onglet="identite">Identité visuelle</button>
         <button type="button" role="tab" id="tab-sons" data-onglet="sons">Sons</button>
         <button type="button" role="tab" id="tab-scores" data-onglet="scores">Scores</button>
         <button type="button" role="tab" id="tab-apercu" data-onglet="apercu">Aperçu</button>
@@ -1981,11 +2023,11 @@ function telechargerModele() {
 }
 
 /* ---------- onglets ---------- */
-let ongletActif = "identite";
+let ongletActif = "questions";
 const large = window.matchMedia("(min-width:1080px)");
 function majOnglets() {
   const estLarge = large.matches;
-  if (estLarge && ongletActif === "apercu") ongletActif = "identite";
+  if (estLarge && ongletActif === "apercu") ongletActif = "questions";
   ["identite", "questions", "regles", "sons", "scores"].forEach((o) => { $("p-" + o).hidden = ongletActif !== o; });
   $("p-apercu").hidden = !estLarge && ongletActif !== "apercu";
   $("tab-apercu").hidden = estLarge;
@@ -2307,4 +2349,54 @@ function toutRafraichir() { arreterLecteur(); remplirFormulaire(); majTypeJeu();
 try { const o = localStorage.getItem("atelier-quiz-onglet"); if (o && $("p-" + o)) ongletActif = o; } catch (e) {}
 majOnglets(); rendreMarque();
 remplirFormulaire(); majTypeJeu(); majDerives(); majSelecteurVue(); monterApercu();
+
+/* ---------- premier contact : les 4 étapes, et l'avertissement si le navigateur ne garde rien ---------- */
+const CLE_ACCUEIL = "atelier-accueil-vu";
+let stockageOk = true;
+try { localStorage.setItem("atelier-test", "1"); localStorage.removeItem("atelier-test"); } catch (e) { stockageOk = false; }
+$("alerte-stockage").hidden = stockageOk;
+let dansCadre = false; try { dansCadre = window.top !== window; } catch (e) { dansCadre = true; }
+$("alerte-telechargement").hidden = stockageOk || !dansCadre;
+let typeChoisi = cfg.jeu;
+function ouvrirBienvenue() {
+  typeChoisi = cfg.jeu;
+  document.querySelectorAll("#bienvenue .type").forEach((b) => b.setAttribute("aria-pressed", b.dataset.type === typeChoisi ? "true" : "false"));
+  const d = $("bienvenue");
+  if (typeof d.showModal === "function") { try { d.showModal(); return; } catch (e) {} }
+  d.setAttribute("open", "");
+}
+function fermerBienvenue() {
+  const d = $("bienvenue");
+  try { d.close(); } catch (e) { d.removeAttribute("open"); }
+  try { localStorage.setItem(CLE_ACCUEIL, "1"); } catch (e) {}
+}
+$("bienvenue").addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.type) {
+    typeChoisi = t.dataset.type;
+    document.querySelectorAll("#bienvenue .type").forEach((b) => b.setAttribute("aria-pressed", b === t ? "true" : "false"));
+    return;
+  }
+  if (t.dataset.bv === "vide") {
+    const exemple = cfg.meta && cfg.meta.exemple;
+    if (exemple || typeChoisi !== cfg.jeu) {
+      if (exemple) { cfg = editionVide(); vueApercu = { ecran: "accueil" }; }
+      cfg.jeu = typeChoisi; toutRafraichir();
+    }
+    ongletActif = "questions"; majOnglets(); fermerBienvenue();
+    if (cfg.questions.length === 1 && !String(cfg.questions[0].enonce || "").trim()) {
+      rendreQuestions(cfg.questions[0].uid);
+      setTimeout(() => { const f = document.querySelector("#liste-questions textarea, #liste-questions input[type=text]"); if (f) try { f.focus(); } catch (er) {} }, 50);
+    }
+  } else if (t.dataset.bv === "exemple") {
+    if (typeChoisi !== cfg.jeu) { cfg.jeu = typeChoisi; toutRafraichir(); }
+    ongletActif = "questions"; majOnglets(); fermerBienvenue();
+    toast("Jouez une partie dans l'aperçu à droite, puis modifiez les questions pour voir le résultat.");
+  }
+});
+$("bienvenue").addEventListener("cancel", () => { try { localStorage.setItem(CLE_ACCUEIL, "1"); } catch (e) {} });
+$("btn-aide").addEventListener("click", ouvrirBienvenue);
+let dejaVu = false;
+try { dejaVu = localStorage.getItem(CLE_ACCUEIL) === "1"; } catch (e) {}
+if (!dejaVu) ouvrirBienvenue();
 </script>
