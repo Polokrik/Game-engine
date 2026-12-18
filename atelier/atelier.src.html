@@ -107,6 +107,11 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
 .q[open]>summary{border-bottom:1px solid var(--trait)}
 .q-corps{padding:14px;display:flex;flex-direction:column;gap:12px}
 .reponses{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cas-zone{display:flex;flex-direction:column;gap:12px}
+.prop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px;border:1px solid var(--trait);border-radius:8px}
+.prop .coche{white-space:nowrap}
+.prop textarea{grid-column:1 / -1}
+.prop.juste{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
 .reponse{display:flex;gap:8px;align-items:center}
 .reponse input[type=radio]{accent-color:var(--accent);width:18px;height:18px;flex:none}
 .reponse b{width:1.1em;flex:none;color:var(--doux)}
@@ -132,13 +137,13 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
 #bienvenue ol li{counter-increment:e;background:var(--creux);border-radius:10px;padding:12px;font-size:13.5px;line-height:1.4}
 #bienvenue ol li::before{content:counter(e);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--sur-accent);font-weight:700;margin-bottom:6px}
 #bienvenue ol li b{display:block;font-size:14.5px;margin-bottom:2px}
-#bienvenue .types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#bienvenue .types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #bienvenue .type{justify-content:flex-start;align-items:flex-start;flex-direction:column;text-align:left;gap:4px;padding:12px 14px;font-weight:400}
 #bienvenue .type b{font-size:15px}
 #bienvenue .type[aria-pressed=true]{border:2px solid var(--accent);background:var(--accent-pale)}
 #bienvenue .pied{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
 #bienvenue .note{font-size:13px;color:var(--doux);margin:0}
-@media (max-width:700px){#bienvenue ol,#bienvenue .types{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){#bienvenue ol{grid-template-columns:1fr 1fr}#bienvenue .types{grid-template-columns:1fr}}
 #alerte-stockage{margin:0}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 20px);background:var(--encre);color:var(--fond);padding:10px 16px;border-radius:8px;font-weight:500;max-width:min(92vw,560px);z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 </style>
@@ -151,7 +156,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
     </div>
     <div class="actions">
       <label class="rangee type-jeu"><span class="legende">Type de jeu</span>
-        <select id="f-jeu" data-c="jeu" title="Quiz à paliers : 10 à 20 questions, une échelle de gains façon jeu télévisé. Champion solo : trois manches rapides (Sprint, Série, Trouve avant la fin)."><option value="quiz">Quiz à paliers</option><option value="champion">Champion solo</option></select>
+        <select id="f-jeu" data-c="jeu" title="Quiz à paliers : 10 à 20 questions, une échelle de gains façon jeu télévisé. Champion solo : trois manches rapides (Sprint, Série, Trouve avant la fin). Cas pratiques : des situations de travail où choisir les bonnes réponses, avec la conséquence de chaque erreur."><option value="quiz">Quiz à paliers</option><option value="champion">Champion solo</option><option value="cas">Cas pratiques</option></select>
       </label>
       <button type="button" class="discret" id="btn-aide" title="Revoir les étapes pour créer un jeu">Comment ça marche ?</button>
       <button type="button" class="discret" id="btn-nouveau" title="Repartir d'un jeu vide">Nouvelle édition</button>
@@ -168,7 +173,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
       <h2 id="bv-titre">Créez un jeu de révision en 4 étapes</h2>
       <ol>
         <li><b>Choisissez un jeu</b>Juste en dessous. Vous pourrez changer plus tard, en haut de l'écran.</li>
-        <li><b>Remplissez les questions</b>Une par une, ou d'un coup avec le modèle Excel (onglet Questions).</li>
+        <li><b>Remplissez le contenu</b>Questions ou cas, un par un ou d'un coup avec le modèle Excel (premier onglet).</li>
         <li><b>Testez</b>L'aperçu à droite est le vrai jeu : jouez une partie.</li>
         <li><b>Exportez</b>« Exporter le jeu » crée un fichier .html à déposer sur SharePoint ou dans Rise.</li>
       </ol>
@@ -177,6 +182,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
         <div class="types">
           <button type="button" class="type" data-type="quiz"><b>Quiz à paliers</b><span>10 à 20 questions dans l'ordre, une échelle de gains façon jeu télévisé, des jokers. 5 à 10 minutes.</span></button>
           <button type="button" class="type" data-type="champion"><b>Champion solo</b><span>Trois manches rapides : Sprint, Série par thème, Trouve avant la fin avec des indices. 24 questions ou plus.</span></button>
+          <button type="button" class="type" data-type="cas"><b>Cas pratiques</b><span>5 à 8 situations de travail : choisir les bonnes réponses, comprendre la conséquence de chaque erreur, retenir la règle.</span></button>
         </div>
       </div>
       <p class="note"><strong>À retenir :</strong> le jeu exporté ne se modifie plus. Pour pouvoir le corriger plus tard, cliquez aussi sur « Enregistrer l'édition » : vous obtenez un fichier de travail (.json) à rouvrir ici.</p>
@@ -190,7 +196,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
   <main class="atelier">
     <section class="volet" aria-label="Réglages">
       <div class="onglets" role="tablist">
-        <button type="button" role="tab" id="tab-questions" data-onglet="questions">Questions <span class="compte" id="compte-questions"></span></button>
+        <button type="button" role="tab" id="tab-questions" data-onglet="questions"><span id="tab-questions-nom">Questions</span> <span class="compte" id="compte-questions"></span></button>
         <button type="button" role="tab" id="tab-regles" data-onglet="regles">Règles et gains</button>
         <button type="button" role="tab" id="tab-identite" data-onglet="identite">Identité visuelle</button>
         <button type="button" role="tab" id="tab-sons" data-onglet="sons">Sons</button>
@@ -280,7 +286,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
       <div class="panneau" id="p-questions" role="tabpanel" aria-labelledby="tab-questions" hidden>
         <div class="bloc">
           <h2>Importer depuis Excel</h2>
-          <p class="aide">Téléchargez le modèle, remplissez une ligne par question (et une ligne par concept dans la feuille « Trouve avant la fin »), puis importez le fichier. Les fichiers .xlsx et .csv sont acceptés.</p>
+          <p class="aide">Téléchargez le modèle, remplissez une ligne par question (feuille « Questions »), par concept (« Trouve avant la fin ») ou par cas (« Cas pratiques »), puis importez le fichier. Les fichiers .xlsx et .csv sont acceptés.</p>
           <div class="rangee">
             <button type="button" id="btn-modele">Télécharger le modèle Excel</button>
             <button type="button" id="btn-importer">Importer un fichier</button>
@@ -289,8 +295,13 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
           <div class="avis" id="import-bilan" hidden></div>
         </div>
         <div id="controle-qualite" class="bloc" hidden></div>
-        <div id="liste-questions"></div>
-        <div><button type="button" id="btn-ajouter">Ajouter une question</button></div>
+        <div id="liste-questions" data-jeu="quiz champion"></div>
+        <div data-jeu="quiz champion"><button type="button" id="btn-ajouter">Ajouter une question</button></div>
+        <div class="cas-zone" data-jeu="cas" hidden>
+          <p class="aide">Chaque cas décrit une situation de travail. Proposez 3 à 6 réponses : cochez les justes (une ou plusieurs) et, pour chaque réponse fausse, écrivez sa conséquence. Le joueur doit trouver toutes les réponses justes ; une erreur affiche sa conséquence, puis il corrige.</p>
+          <div id="liste-cas"></div>
+          <div><button type="button" id="btn-ajouter-cas">Ajouter un cas</button></div>
+        </div>
         <div class="trouve-zone" data-jeu="champion" hidden>
           <h2>Trouve avant la fin <span class="compte" id="compte-trouve"></span></h2>
           <p class="aide">Un concept à deviner avec quatre indices, du plus difficile au plus facile. Quand le joueur appuie sur « JE SAIS ! », il choisit la bonne réponse parmi les propositions.</p>
@@ -302,6 +313,12 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
 
       <!-- RÈGLES -->
       <div class="panneau" id="p-regles" role="tabpanel" aria-labelledby="tab-regles" hidden>
+        <div class="bloc" data-jeu="cas" hidden>
+          <h2>Cas pratiques</h2>
+          <label class="coche"><input type="checkbox" id="f-cas-melanger" data-c="casRegles.melanger"><span>Mélanger l'ordre des propositions à chaque partie</span></label>
+          <label class="coche"><input type="checkbox" id="f-cas-indice" data-c="casRegles.indice"><span>Proposer un bouton « Indice » quand le cas en a un</span></label>
+          <p class="aide">Score : 10 points par réponse juste trouvée du premier coup. Le bilan donne le total, le pourcentage et la liste des règles à retenir, en commençant par les cas ratés.</p>
+        </div>
         <div class="bloc" data-jeu="quiz">
           <h2>Gains</h2>
           <div class="grille">
@@ -486,7 +503,7 @@ var SONS_AMBIANCE = {};
 </script>
 <script>
 "use strict";
-if (typeof CHAMPION_CSS === "undefined" || typeof mountChampion === "undefined") {
+if (typeof CHAMPION_CSS === "undefined" || typeof mountChampion === "undefined" || typeof mountCas === "undefined") {
   document.body.innerHTML = '<div style="max-width:640px;margin:48px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif"><h1>Ce fichier est un modèle</h1><p>Il ne contient pas le code des jeux. Ouvrez plutôt <strong>atelier/atelier-jeux.html</strong>. S\'il est absent, lancez <code>python3 atelier/construire.py</code>.</p></div>';
   throw new Error("Modèle ouvert directement : ouvrir atelier/atelier-jeux.html");
 }
@@ -1171,6 +1188,10 @@ const SLOTS_SON = [
   { jeu: "quiz", cle: "faux", titre: "Mauvaise réponse", quand: "Joué quand la réponse est fausse ou que le temps est écoulé." },
   { jeu: "quiz", cle: "suspens", titre: "Suspense", quand: "Joué avant le verdict de la dernière question et des questions qui mènent à un palier de sécurité. Le joueur peut le passer, et sa durée est plafonnée par le réglage ci-dessus." },
   { jeu: "quiz", cle: "jackpot", titre: "Jackpot", quand: "Joué quand la dernière question est réussie, à la place du son Bonne réponse." },
+  { jeu: "cas", cle: "ambiance", titre: "Musique d'ambiance", quand: "Boucle en fond pendant toute la partie, à faible volume. Le joueur peut la couper avec le bouton Musique, et elle s'efface pendant les effets sonores." },
+  { jeu: "cas", cle: "cas_correct", titre: "Cas résolu", quand: "Joué quand le joueur a trouvé toutes les réponses justes d'un cas." },
+  { jeu: "cas", cle: "cas_faux", titre: "Choix à revoir", quand: "Joué quand la validation contient une réponse fausse." },
+  { jeu: "cas", cle: "cas_fin", titre: "Bilan", quand: "Joué à l'arrivée sur l'écran de bilan." },
   { jeu: "champion", cle: "ambiance", titre: "Musique d'ambiance", quand: "Boucle en fond pendant toute la partie, à faible volume. Le joueur peut la couper avec le bouton Musique, et elle s'efface pendant les effets sonores." },
   { jeu: "champion", cle: "qp_generique", titre: "Générique", quand: "Joué au démarrage de la partie, puis coupé en fondu quand la première manche commence." },
   { jeu: "champion", cle: "qp_buzzer", titre: "Buzzer", quand: "Joué quand le joueur appuie sur « JE SAIS ! » dans Trouve avant la fin." },
@@ -1184,6 +1205,9 @@ function packDefaut(jeu) {
   const ajouter = (src) => { if (src && typeof src === "object") Object.keys(src).forEach((k) => { p[k] = Object.assign({}, src[k]); }); };
   if (!jeu || jeu === "quiz") ajouter(typeof SONS_DEFAUT === "object" ? SONS_DEFAUT : null);
   if (!jeu || jeu === "champion") ajouter(typeof SONS_QPUC === "object" ? SONS_QPUC : null);
+  if ((!jeu || jeu === "cas") && typeof SONS_DEFAUT === "object") {
+    [["correct", "cas_correct"], ["faux", "cas_faux"], ["jackpot", "cas_fin"]].forEach(([de, vers]) => { if (SONS_DEFAUT[de]) p[vers] = Object.assign({}, SONS_DEFAUT[de]); });
+  }
   return p;
 }
 function nouvelId() { return Math.random().toString(36).slice(2, 10); }
@@ -1225,6 +1249,65 @@ const PALETTES = [
   { nom: "Encre", fond: "#15171C", carte: "#24272F", texte: "#EEF0F3", accent: "#FF7A59" }
 ];
 
+function propositionVide(juste) { return { texte: "", juste: !!juste, consequence: "" }; }
+function casVide() { return { uid: uid(), theme: "", titre: "", contexte: "", situation: "", propositions: [propositionVide(true), propositionVide(false), propositionVide(false), propositionVide(false)], indice: "", resultat: "", regle: "", reference: "", etSi: "", nuance: "" }; }
+function casExemple() {
+  const P = (texte, juste, consequence) => ({ texte, juste, consequence: consequence || "" });
+  const C = (o) => Object.assign({ uid: uid(), theme: "", titre: "", contexte: "", situation: "", propositions: [], indice: "", resultat: "", regle: "", reference: "", etSi: "", nuance: "" }, o);
+  return [
+    C({ theme: "Techniques de révision", titre: "La formation de la veille", contexte: "Léa, responsable d'agence",
+      situation: "Un nouveau logiciel arrive dans trois semaines. Léa prévoit une journée entière de formation la veille du lancement, et rien ensuite. Que lui conseiller pour que l'équipe retienne l'essentiel ?",
+      propositions: [P("Répartir la formation en plusieurs séances courtes", true), P("Prévoir un rappel quelques jours après le lancement", true),
+        P("Allonger la journée pour tout couvrir", false, "Une séance plus longue ajoute de la matière, pas de la mémoire : sans reprise, l'oubli reste rapide."),
+        P("Distribuer le support complet à relire", false, "Relire donne une impression de maîtrise, mais fait peu retenir sans effort pour se rappeler.")],
+      indice: "Qu'est-ce qui fait durer un souvenir : la durée d'une séance, ou le nombre de fois où l'on y revient ?",
+      resultat: "Trois séances d'une heure et un rappel une semaine après : l'équipe retrouve les gestes clés le jour du lancement, et encore un mois plus tard.",
+      regle: "À temps égal, répartir l'apprentissage en plusieurs séances, avec des rappels, fait retenir plus longtemps que tout concentrer en une fois.",
+      reference: "Effet d'espacement · Cepeda et al., 2006", etSi: "Et si le lancement a lieu demain ?",
+      nuance: "Sans temps pour espacer, mieux vaut viser l'essentiel le jour même, puis prévoir des rappels après le lancement, que tout dire d'un coup." }),
+    C({ theme: "Techniques de révision", titre: "Le quiz qui fait peur", contexte: "Karim, formateur",
+      situation: "Karim termine chaque module par un quiz noté. Ses stagiaires le redoutent, et il pense le supprimer. Que lui conseiller ?",
+      propositions: [P("Garder le quiz, mais sans note", true), P("Corriger et expliquer chaque réponse", true),
+        P("Remplacer le quiz par une relecture du support", false, "C'est l'effort de se rappeler qui fait retenir : relire le support est nettement moins efficace que se tester."),
+        P("N'afficher que le score final", false, "Sans correction question par question, les erreurs restent en mémoire telles quelles.")],
+      indice: "Le problème vient-il du quiz lui-même, ou de ce qui l'accompagne ?",
+      resultat: "Le quiz devient un entraînement : les stagiaires le refont volontiers, et chaque erreur est corrigée sur le moment.",
+      regle: "Se tester fait mieux retenir que relire, surtout quand chaque réponse est suivie d'une correction expliquée.",
+      reference: "Effet de test · Roediger et Karpicke, 2006", etSi: "Et si le quiz sert à certifier les stagiaires ?",
+      nuance: "Un quiz de certification garde son enjeu. Ajoutez alors des quiz d'entraînement sans note avant l'évaluation." }),
+    C({ theme: "Idées reçues", titre: "Le test des styles", contexte: "Inès, cheffe de projet formation",
+      situation: "Un prestataire propose de tester chaque salarié pour connaître son « style d'apprentissage » (visuel, auditif, kinesthésique), puis d'adapter les contenus à chacun. Que répondre ?",
+      propositions: [P("Décliner : adapter au style ne fait pas mieux apprendre", true), P("Choisir le format selon le contenu à apprendre", true),
+        P("Accepter : chacun apprendra mieux", false, "Les études qui ont testé cette adaptation ne trouvent pas de gain : le budget partirait sans effet mesurable."),
+        P("Produire les trois formats pour tout le monde", false, "Tripler les supports coûte cher et n'apporte rien de plus qu'un format bien choisi pour le contenu.")],
+      indice: "A-t-on mesuré un gain réel quand on adapte le format au « style » déclaré ?",
+      resultat: "Inès garde son budget pour ce qui marche : montrer les gestes en vidéo, faire pratiquer les procédures.",
+      regle: "Aucune preuve solide ne montre qu'adapter l'enseignement au style de chacun améliore l'apprentissage. Le bon format dépend de ce qu'on apprend.",
+      reference: "Pashler et al., 2008", etSi: "Et si une personne a une déficience visuelle ou auditive ?",
+      nuance: "Là, adapter le support est indispensable : c'est une question d'accessibilité, pas de style d'apprentissage." }),
+    C({ theme: "Fonctionnement de la mémoire", titre: "Le module trop chargé", contexte: "Paul, expert métier",
+      situation: "Paul veut que son module en ligne de 20 minutes présente les 45 règles de la procédure. Comment l'aider ?",
+      propositions: [P("Garder les règles dont l'oubli coûte cher", true), P("Renvoyer le reste vers une fiche à consulter", true),
+        P("Tout garder et accélérer le rythme", false, "On ne traite que quelques éléments nouveaux à la fois : au-delà, l'apprenant décroche et retient moins."),
+        P("Ajouter un quiz final sur les 45 règles", false, "Tester 45 règles vues une seule fois produit surtout des échecs et du découragement.")],
+      indice: "Combien d'éléments nouveaux peut-on vraiment manipuler en même temps ?",
+      resultat: "Le module entraîne les 8 règles qui causent le plus d'erreurs ; les autres sont dans une fiche ouverte au moment d'agir.",
+      regle: "La mémoire de travail ne traite que quelques éléments nouveaux à la fois. Un module court cible l'essentiel ; le reste se consulte au moment d'agir.",
+      reference: "Charge cognitive · Cowan, 2001 ; Sweller", etSi: "Et si les 45 règles sont toutes réglementaires ?",
+      nuance: "Elles doivent rester accessibles, dans une fiche ou un aide-mémoire. On entraîne en priorité celles qui provoquent le plus d'erreurs." }),
+    C({ theme: "Après la formation", titre: "Rien n'a changé", contexte: "Sofia, manager",
+      situation: "L'équipe de Sofia a suivi une formation à l'accueil client. Un mois plus tard, rien n'a changé. Que vérifier en premier ?",
+      propositions: [P("Si l'équipe a eu l'occasion et le soutien pour appliquer", true),
+        P("Si la formation a été bien notée", false, "Une bonne note de satisfaction ne dit rien de l'application au travail."),
+        P("Si chacun a réussi le quiz final", false, "Réussir le quiz montre qu'on sait, pas qu'on fait : le blocage est souvent dans l'environnement de travail."),
+        P("S'il faut refaire la même formation", false, "Refaire la formation sans lever ce qui bloque l'application donnera le même résultat.")],
+      indice: "Savoir faire et pouvoir faire, est-ce la même chose ?",
+      resultat: "Sofia découvre que le nouveau script d'accueil n'est pas prévu dans l'outil. Une fois ajouté, l'équipe l'applique.",
+      regle: "L'application au travail dépend autant de l'environnement (occasion de pratiquer, soutien du manager, outils) que de la formation elle-même.",
+      reference: "Transfert des apprentissages · Blume et al., 2010", etSi: "Et si l'équipe ne savait vraiment pas faire ?",
+      nuance: "Alors la formation est à revoir : faites-la pratiquer sur des cas réels plutôt que de la répéter telle quelle." })
+  ];
+}
 function editionExemple() {
   let iq = 0;
   const Q = (enonce, reponses, bonne, indice, infoCle, source) => { const i = iq++; return { uid: uid(), enonce, reponses, bonne, indice, infoCle, source, theme: THEMES_EX[i] || "", niveau: NIV_EX[i] || "" }; };
@@ -1242,6 +1325,8 @@ function editionExemple() {
     sons: { actif: true, volume: 70, suspenseMax: 10, ambiance: { volume: 25, baisse: 30 }, pistes: packDefaut() },
     jeu: "quiz",
     champion: reglesChampion(),
+    casRegles: { melanger: true, indice: true },
+    cas: casExemple(),
     trouve: trouvesExemple(),
     scores: { actif: false, mode: "initiales", taille: 10, motsInterdits: [] },
     questions: [
@@ -1303,6 +1388,8 @@ function editionVide() {
   e.trouve = [];
   e.jeu = "quiz";
   e.champion = reglesChampion();
+  e.casRegles = { melanger: true, indice: true };
+  e.cas = [casVide()];
   return e;
 }
 function questionVide() { return { uid: uid(), enonce: "", reponses: ["", "", "", ""], bonne: 0, indice: "", infoCle: "", source: "", theme: "", niveau: "" }; }
@@ -1333,7 +1420,10 @@ function configPropre(seulementValides) {
   const c = JSON.parse(JSON.stringify(cfg));
   c.questions = (seulementValides ? c.questions.filter((q) => !probleme(q)) : c.questions).map((q) => { delete q.uid; return q; });
   c.trouve = (seulementValides ? c.trouve.filter((x) => !problemeTrouve(x)) : c.trouve).map((x) => { delete x.uid; return x; });
+  c.cas = (seulementValides ? c.cas.filter((x) => !problemeCas(x)) : c.cas).map((x) => { delete x.uid; return x; });
   if (seulementValides) {
+    /* le jeu exporté n'emporte que le contenu de son type */
+    if (c.jeu === "cas") { c.questions = []; c.trouve = []; } else { delete c.cas; delete c.casRegles; }
     const gardees = slotsDuJeu(c.jeu).map((s) => s.cle);
     Object.keys(c.sons.pistes).forEach((k) => { if (gardees.indexOf(k) < 0) delete c.sons.pistes[k]; });
   }
@@ -1385,7 +1475,9 @@ function normaliser(c) {
     theme: Object.assign({}, base.theme, c.theme || {}),
     regles: Object.assign({}, base.regles, c.regles || {}),
     sons: normaliserSons(c.sons, base.sons),
-    jeu: c.jeu === "champion" ? "champion" : "quiz",
+    jeu: c.jeu === "champion" || c.jeu === "cas" ? c.jeu : "quiz",
+    casRegles: Object.assign({}, base.casRegles, c.casRegles || {}),
+    cas: [],
     champion: normaliserChampion(c.champion, base.champion),
     scores: normaliserScores(c.scores, base.scores),
     trouve: [],
@@ -1404,7 +1496,14 @@ function normaliser(c) {
     while (fx.length < 3) fx.push("");
     return { uid: uid(), theme: String(x.theme || ""), indices: ind, reponse: String(x.reponse || ""), faux: fx, infoCle: String(x.infoCle || ""), source: String(x.source || "") };
   });
+  o.cas = (Array.isArray(c.cas) ? c.cas : []).map((x) => {
+    const S = (v) => String(v == null ? "" : v);
+    const props = (Array.isArray(x.propositions) ? x.propositions : []).slice(0, 6).map((y) => ({ texte: S(y && y.texte), juste: !!(y && y.juste), consequence: S(y && y.consequence) }));
+    while (props.length < 2) props.push(propositionVide(props.length === 0));
+    return { uid: uid(), theme: S(x.theme), titre: S(x.titre), contexte: S(x.contexte), situation: S(x.situation), propositions: props, indice: S(x.indice), resultat: S(x.resultat), regle: S(x.regle), reference: S(x.reference), etSi: S(x.etSi), nuance: S(x.nuance) };
+  });
   if (!o.questions.length) o.questions.push(questionVide());
+  if (!o.cas.length) o.cas.push(casVide());
   return o;
 }
 function chargerBrouillon() {
@@ -1413,6 +1512,7 @@ function chargerBrouillon() {
     if (!t) return null;
     const c = JSON.parse(t);
     if (c && c.format === "quiz-paliers") { const ex = c.meta && c.meta.exemple; const o = normaliser(c); o.meta.exemple = !!ex; if (!c.sons && ex) o.sons = editionExemple().sons;
+      if (!c.cas && ex) { o.cas = casExemple(); const pc = packDefaut("cas"); Object.keys(pc).forEach((k) => { if (!o.sons.pistes[k]) o.sons.pistes[k] = pc[k]; }); }
       if (!c.jeu && ex) {
         const e = editionExemple();
         o.trouve = e.trouve;
@@ -1462,15 +1562,17 @@ async function enregistrerFichier(nom, donnees, mime) {
 /* ---------- export du jeu autonome ---------- */
 function construireExport(c) {
   if (c.sons && c.sons.actif === false) c.sons = { actif: false, pistes: {} };
-  const champion = c.jeu === "champion";
+  const champion = c.jeu === "champion", estCas = c.jeu === "cas";
   const json = JSON.stringify(c).replace(/</g, "\\u003c");
-  const code = (champion ? [fabriquerEl, appliquerTheme, creerAmbiance, creerMoteurSons, creerTableauScores, vueTableauScores, mountChampion] : [fabriquerEl, appliquerTheme, creerAmbiance, creerTableauScores, vueTableauScores, calculerEchelle, mountQuiz])
+  const code = (champion ? [fabriquerEl, appliquerTheme, creerAmbiance, creerMoteurSons, creerTableauScores, vueTableauScores, mountChampion]
+    : estCas ? [fabriquerEl, appliquerTheme, creerAmbiance, creerMoteurSons, creerTableauScores, vueTableauScores, mountCas]
+    : [fabriquerEl, appliquerTheme, creerAmbiance, creerTableauScores, vueTableauScores, calculerEchelle, mountQuiz])
     .map((f) => f.toString()).join("\n");
   return [
     "<!DOCTYPE html>", '<html lang="fr">', "<head>", '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    "<title>" + echapper(c.meta.titre || (champion ? "Champion solo" : "Quiz")) + "</title>",
-    "<style>html,body{height:100%;margin:0}#jeu{height:100%}" + PLAYER_CSS + (champion ? CHAMPION_CSS : "") + "</style>",
+    "<title>" + echapper(c.meta.titre || (champion ? "Champion solo" : estCas ? "Cas pratiques" : "Quiz")) + "</title>",
+    "<style>html,body{height:100%;margin:0}#jeu{height:100%}" + PLAYER_CSS + (champion ? CHAMPION_CSS : estCas ? CAS_CSS : "") + "</style>",
     "</head>", "<body>", '<div id="jeu"></div>', "<script>",
     "/* Jeu autonome produit par l'Atelier de jeux. Tout le contenu est dans CONFIG. */",
     "var CONFIG = " + json + ";",
@@ -1478,7 +1580,7 @@ function construireExport(c) {
     "   Vide pour l'instant. C'est ici qu'un export SCORM branchera l'API du LMS. */",
     "function suivi(type, donnees) {}",
     code,
-    (champion ? "mountChampion" : "mountQuiz") + '(document.getElementById("jeu"), CONFIG, { autoFocus: true, touchesGlobales: true, onEvenement: suivi });',
+    (champion ? "mountChampion" : estCas ? "mountCas" : "mountQuiz") + '(document.getElementById("jeu"), CONFIG, { autoFocus: true, touchesGlobales: true, onEvenement: suivi });',
     "<\/script>", "</body>", "</html>"
   ].join("\n");
 }
@@ -1488,11 +1590,12 @@ const racineOmbre = $("scene").attachShadow({ mode: "open" });
 function monterApercu() {
   if (partie) partie.detruire();
   while (racineOmbre.firstChild) racineOmbre.removeChild(racineOmbre.firstChild);
-  const style = document.createElement("style"); style.textContent = PLAYER_CSS + CHAMPION_CSS;
+  const style = document.createElement("style"); style.textContent = PLAYER_CSS + CHAMPION_CSS + CAS_CSS;
   const hote = document.createElement("div");
   racineOmbre.appendChild(style); racineOmbre.appendChild(hote);
   partie = cfg.jeu === "champion"
     ? mountChampion(hote, configPropre(true), { depart: vueApercu, autoFocus: false, persistance: false })
+    : cfg.jeu === "cas" ? mountCas(hote, configPropre(true), { depart: vueApercu, autoFocus: false, persistance: false })
     : mountQuiz(hote, configPropre(true), { depart: vueApercu, autoFocus: false, persistance: false });
 }
 function planifierApercu() { clearTimeout(minuteurApercu); minuteurApercu = setTimeout(monterApercu, 250); }
@@ -1507,6 +1610,16 @@ function majSelecteurVue() {
     s.value = vueApercu.ecran;
     return;
   }
+  if (cfg.jeu === "cas") {
+    const nc = casValides().length;
+    opt("accueil", "Écran d'accueil");
+    for (let i = 0; i < nc; i++) opt("c" + i, "Cas " + (i + 1));
+    for (let i = 0; i < nc; i++) opt("r" + i, "Fiche résultat du cas " + (i + 1));
+    if (nc) opt("fin", "Écran de bilan");
+    if ((vueApercu.ecran === "cas" || vueApercu.ecran === "resultat") && vueApercu.index >= nc) vueApercu = { ecran: "accueil" };
+    s.value = vueApercu.ecran === "cas" ? "c" + vueApercu.index : vueApercu.ecran === "resultat" ? "r" + vueApercu.index : vueApercu.ecran;
+    return;
+  }
   opt("accueil", "Écran d'accueil");
   for (let i = 0; i < n; i++) opt("q" + i, "Question " + (i + 1));
   if (n) opt("fin", "Écran de fin");
@@ -1515,6 +1628,7 @@ function majSelecteurVue() {
 }
 function choisirVue(v) {
   if (cfg.jeu === "champion") vueApercu = { ecran: v };
+  else if (cfg.jeu === "cas") vueApercu = v === "fin" || v === "accueil" ? { ecran: v } : { ecran: v[0] === "r" ? "resultat" : "cas", index: Number(v.slice(1)) };
   else vueApercu = v === "fin" ? { ecran: "fin" } : v === "accueil" ? { ecran: "accueil" } : { ecran: "question", index: Number(v.slice(1)) };
   majSelecteurVue(); monterApercu();
 }
@@ -1532,8 +1646,10 @@ function contraste(a, b) {
 function majDerives() {
   $("nom-edition").textContent = cfg.meta.titre || "Édition sans titre";
   $("badge-exemple").hidden = !cfg.meta.exemple;
-  const valides = questionsValides().length, total = cfg.questions.length;
+  const enCas = cfg.jeu === "cas";
+  const valides = enCas ? casValides().length : questionsValides().length, total = enCas ? cfg.cas.length : cfg.questions.length;
   $("compte-questions").textContent = "(" + valides + (valides < total ? " sur " + total : "") + ")";
+  $("tab-questions-nom").textContent = enCas ? "Cas" : "Questions";
 
   const t = cfg.theme, soucis = [];
   if (contraste(t.texte, t.fond) < 4.5) soucis.push("le texte sur le fond");
@@ -1698,6 +1814,12 @@ function qualiteConcept(x) {
 }
 function qualiteGlobale() {
   const m = [], valides = questionsValides();
+  if (cfg.jeu === "cas") {
+    const nc = casValides().length;
+    if (nc > 0 && nc < 3) m.push("Moins de 3 cas : la partie sera très courte. Visez 5 à 8.");
+    if (nc > 12) m.push("Plus de 12 cas : la partie sera longue. Visez 5 à 8, ou faites deux jeux.");
+    return m;
+  }
   if (cfg.jeu === "quiz") {
     if (valides.length > 0 && valides.length < 8) m.push("Moins de 8 questions : la partie sera très courte. Visez 10 à 20.");
     if (valides.length > 25) m.push("Plus de 25 questions : la partie sera longue. Visez 10 à 20.");
@@ -1745,7 +1867,7 @@ function appliquerAvis(carte, m) {
 function majQualite() {
   const panneau = $("controle-qualite"); if (!panneau) return;
   let total = 0;
-  cfg.questions.forEach((q) => {
+  (cfg.jeu === "cas" ? [] : cfg.questions).forEach((q) => {
     const m = probleme(q) ? [] : qualiteQuestion(q); total += m.length;
     appliquerAvis(document.querySelector('#liste-questions details[data-uid="' + q.uid + '"]'), m);
   });
@@ -1755,12 +1877,18 @@ function majQualite() {
       appliquerAvis(document.querySelector('#liste-trouve details[data-uid="' + x.uid + '"]'), m);
     });
   }
+  if (cfg.jeu === "cas") {
+    cfg.cas.forEach((x) => {
+      const m = problemeCas(x) ? [] : qualiteCas(x); total += m.length;
+      appliquerAvis(document.querySelector('#liste-cas details[data-uid="' + x.uid + '"]'), m);
+    });
+  }
   const g = qualiteGlobale(); total += g.length; pointsQualite = total;
   panneau.hidden = false; panneau.innerHTML = "";
   const h = document.createElement("h3"); h.textContent = "Contrôle qualité"; panneau.appendChild(h);
   const p = document.createElement("p");
   if (!total) { p.className = "ok"; p.textContent = "Rien à signaler : les contrôles automatiques ne trouvent rien à redire."; }
-  else p.textContent = total + (total > 1 ? " conseils" : " conseil") + " : les pastilles orange des questions donnent le détail.";
+  else p.textContent = total + (total > 1 ? " conseils" : " conseil") + " : les pastilles orange " + (cfg.jeu === "cas" ? "des cas" : "des questions") + " donnent le détail.";
   panneau.appendChild(p);
   if (g.length) { const ul = document.createElement("ul"); g.forEach((x) => { const li = document.createElement("li"); li.textContent = x; ul.appendChild(li); }); panneau.appendChild(ul); }
   const aide = document.createElement("p"); aide.className = "aide";
@@ -1842,14 +1970,168 @@ $("btn-ajouter-trouve").addEventListener("click", () => {
   const x = trouveVide(); cfg.trouve.push(x); rendreTrouve(x.uid); apresModif();
   const c = $("c-" + x.uid + "-reponse"); if (c) c.focus();
 });
+/* ---------- onglet Questions : « Cas pratiques » ---------- */
+function problemeCas(x) {
+  const props = x.propositions.filter((p) => String(p.texte || "").trim());
+  if (!String(x.situation || "").trim()) return "Situation manquante";
+  if (props.length < 2) return "Il faut au moins 2 propositions";
+  if (!props.some((p) => p.juste)) return "Cochez au moins une proposition juste";
+  if (props.every((p) => p.juste)) return "Il faut au moins une proposition fausse";
+  return "";
+}
+function casValides() { return cfg.cas.filter((x) => !problemeCas(x)); }
+function qualiteCas(x) {
+  const m = [], props = x.propositions.filter((p) => String(p.texte || "").trim());
+  props.filter((p) => !p.juste && !String(p.consequence || "").trim()).forEach((p) => m.push("Conséquence manquante pour « " + p.texte.trim().slice(0, 40) + " » : c'est ce qui fait apprendre de l'erreur."));
+  if (!String(x.regle || "").trim()) m.push("Pas de règle à retenir : la fiche résultat et le bilan seront pauvres.");
+  if (String(x.etSi || "").trim() && !String(x.nuance || "").trim()) m.push("« Et si… ? » sans réponse : remplissez la nuance, sinon il ne s'affiche pas.");
+  if (props.length < 3) m.push("2 propositions seulement : le hasard suffit souvent. Visez 4.");
+  const textes = props.map((p) => MOT(p.texte));
+  if (new Set(textes).size < textes.length) m.push("Deux propositions sont identiques.");
+  const justes = props.filter((p) => p.juste), fausses = props.filter((p) => !p.juste);
+  if (justes.length && fausses.length) {
+    const moy = (l) => l.reduce((s, p) => s + p.texte.trim().length, 0) / l.length;
+    if (moy(justes) > 1.6 * moy(fausses)) m.push("Les propositions justes sont nettement plus longues que les fausses : cela peut les trahir.");
+  }
+  if (String(x.situation || "").trim().length > 450) m.push("Situation longue (plus de 450 caractères) : resserrez sur ce qui compte pour décider.");
+  return m;
+}
+function controleK(tag, x, f, attrs) {
+  const c = document.createElement(tag);
+  c.id = "c-" + x.uid + "-" + f; c.dataset.k = x.uid; c.dataset.f = f;
+  Object.assign(c, attrs || {});
+  return c;
+}
+function titreCas(x) { return String(x.titre || "").trim() || String(x.situation || "").trim().slice(0, 70) || "Cas sans situation"; }
+function carteCas(x, i, ouverte) {
+  const d = document.createElement("details"); d.className = "q"; d.dataset.uid = x.uid; d.open = !!ouverte;
+  const s = document.createElement("summary"), pb = problemeCas(x);
+  s.innerHTML = '<span class="q-n">Cas ' + (i + 1) + '</span><span class="q-titre"></span><span class="q-etat"></span>';
+  s.querySelector(".q-titre").textContent = titreCas(x);
+  const et = s.querySelector(".q-etat"); et.textContent = pb; et.hidden = !pb;
+  d.appendChild(s);
+  const corps = document.createElement("div"); corps.className = "q-corps";
+  const g = document.createElement("div"); g.className = "grille";
+  g.appendChild(champ("Titre du cas", controleK("input", x, "titre", { type: "text", value: x.titre, placeholder: "Par exemple Le guichet de Lou" })));
+  const th = controleK("input", x, "theme", { type: "text", value: x.theme, placeholder: "Facultatif" }); th.setAttribute("list", "liste-themes");
+  g.appendChild(champ("Thème", th));
+  corps.appendChild(g);
+  corps.appendChild(champ("Qui parle, où (facultatif)", controleK("input", x, "contexte", { type: "text", value: x.contexte, placeholder: "Par exemple Mina, développeuse, au guichet" })));
+  corps.appendChild(champ("Situation et question posée", controleK("textarea", x, "situation", { value: x.situation, rows: 3, placeholder: "Décrivez la situation de travail, puis la question : « Que faire ? »" })));
+  const fs = document.createElement("fieldset"); fs.className = "reponses";
+  const lg = document.createElement("legend"); lg.className = "legende"; lg.textContent = "Propositions : cochez les justes ; pour chaque fausse, écrivez sa conséquence"; fs.appendChild(lg);
+  x.propositions.forEach((p, k) => {
+    const bloc = document.createElement("div"); bloc.className = "prop" + (p.juste ? " juste" : "");
+    const coche = document.createElement("label"); coche.className = "coche";
+    const cb = controleK("input", x, "j" + k, { type: "checkbox", checked: !!p.juste }); coche.appendChild(cb);
+    const sp = document.createElement("span"); sp.textContent = "Juste"; coche.appendChild(sp);
+    const tx = controleK("input", x, "p" + k, { type: "text", value: p.texte, placeholder: "Proposition " + (k + 1) }); tx.setAttribute("aria-label", "Proposition " + (k + 1));
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "discret"; rm.textContent = "Retirer"; rm.dataset.action = "retirer-prop"; rm.dataset.k = x.uid; rm.dataset.n = k; rm.disabled = x.propositions.length <= 2;
+    const cq = controleK("textarea", x, "q" + k, { value: p.consequence, rows: 2, placeholder: "Conséquence si on choisit cette proposition : ce qui se passe, pourquoi c'est une erreur" });
+    cq.setAttribute("aria-label", "Conséquence de la proposition " + (k + 1)); cq.hidden = !!p.juste;
+    [coche, tx, rm, cq].forEach((e) => bloc.appendChild(e)); fs.appendChild(bloc);
+  });
+  if (x.propositions.length < 6) {
+    const aj = document.createElement("button"); aj.type = "button"; aj.textContent = "Ajouter une proposition"; aj.dataset.action = "ajouter-prop"; aj.dataset.k = x.uid; fs.appendChild(aj);
+  }
+  corps.appendChild(fs);
+  corps.appendChild(champ("Indice (facultatif)", controleK("input", x, "indice", { type: "text", value: x.indice })));
+  corps.appendChild(champ("Résultat : ce qui se passe grâce au bon choix", controleK("textarea", x, "resultat", { value: x.resultat, rows: 2 })));
+  corps.appendChild(champ("La règle à retenir", controleK("textarea", x, "regle", { value: x.regle, rows: 2 })));
+  corps.appendChild(champ("Référence (article, procédure, source)", controleK("input", x, "reference", { type: "text", value: x.reference })));
+  const g2 = document.createElement("div"); g2.className = "grille";
+  g2.appendChild(champ("« Et si… ? » : un cas voisin (facultatif)", controleK("input", x, "etSi", { type: "text", value: x.etSi, placeholder: "Et si le client refuse ?" })));
+  g2.appendChild(champ("Réponse à « Et si… ? »", controleK("textarea", x, "nuance", { value: x.nuance, rows: 2 })));
+  corps.appendChild(g2);
+  const act = document.createElement("div"); act.className = "rangee";
+  [["Monter", "monter", ""], ["Descendre", "descendre", ""], ["Dupliquer", "dupliquer", ""], ["Supprimer", "supprimer", "danger"]].forEach(([texte, action, cls]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = texte; b.className = "discret " + cls; b.dataset.action = action; b.dataset.k = x.uid; act.appendChild(b);
+  });
+  corps.appendChild(act);
+  d.appendChild(corps);
+  return d;
+}
+function rendreCas(uidOuvert) {
+  const l = $("liste-cas"); if (!l) return; l.innerHTML = "";
+  cfg.cas.forEach((x, i) => l.appendChild(carteCas(x, i, x.uid === uidOuvert)));
+}
+function montrerCasApercu(uidC) {
+  if (cfg.jeu !== "cas") return;
+  const idx = casValides().findIndex((x) => x.uid === uidC);
+  if (idx < 0 || (vueApercu.ecran === "cas" && vueApercu.index === idx)) return;
+  vueApercu = { ecran: "cas", index: idx }; majSelecteurVue(); planifierApercu();
+}
+$("liste-cas").addEventListener("focusin", (e) => { const c = e.target.closest(".q"); if (c) montrerCasApercu(c.dataset.uid); });
+$("liste-cas").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-action]"); if (!b) return;
+  const i = cfg.cas.findIndex((x) => x.uid === b.dataset.k); if (i < 0) return;
+  const a = b.dataset.action, x = cfg.cas[i]; let ouvert = x.uid;
+  if (a === "ajouter-prop") { if (x.propositions.length < 6) x.propositions.push(propositionVide(false)); }
+  else if (a === "retirer-prop") { if (x.propositions.length > 2) x.propositions.splice(Number(b.dataset.n), 1); }
+  else if (a === "dupliquer") { const c = JSON.parse(JSON.stringify(x)); c.uid = uid(); cfg.cas.splice(i + 1, 0, c); ouvert = c.uid; }
+  else if (a === "monter") { if (i > 0) { cfg.cas.splice(i, 1); cfg.cas.splice(i - 1, 0, x); } }
+  else if (a === "descendre") { if (i < cfg.cas.length - 1) { cfg.cas.splice(i, 1); cfg.cas.splice(i + 1, 0, x); } }
+  else if (a === "supprimer") {
+    if (b.dataset.confirme !== "1") { b.dataset.confirme = "1"; b.textContent = "Confirmer la suppression"; setTimeout(() => { if (b.isConnected) { b.dataset.confirme = ""; b.textContent = "Supprimer"; } }, 4000); return; }
+    cfg.cas.splice(i, 1); ouvert = null;
+    if (!cfg.cas.length) { const v = casVide(); cfg.cas.push(v); ouvert = v.uid; }
+  }
+  rendreCas(ouvert); apresModif();
+  if (a === "ajouter-prop") { const c = $("c-" + x.uid + "-p" + (x.propositions.length - 1)); if (c) c.focus(); }
+});
+$("btn-ajouter-cas").addEventListener("click", () => {
+  const x = casVide(); cfg.cas.push(x); rendreCas(x.uid); apresModif();
+  const c = $("c-" + x.uid + "-titre"); if (c) c.focus();
+});
+const ACCROCHES_EXEMPLE = {
+  quiz: "Dix questions pour comprendre comment on apprend, et comment on oublie.",
+  champion: "Dix questions pour comprendre comment on apprend, et comment on oublie.",
+  cas: "Cinq situations de travail pour appliquer ce qu'on sait de la mémoire."
+};
 function majTypeJeu() {
   vueApercu = { ecran: "accueil" };
-  document.querySelectorAll("[data-jeu]").forEach((e) => { e.hidden = e.dataset.jeu !== cfg.jeu; });
-  rendreQuestions(null); rendreTrouve(null); rendreSons();
+  /* Édition d'exemple : l'accroche suit le type de jeu tant que l'auteur ne l'a pas réécrite. */
+  if (cfg.meta.exemple && Object.values(ACCROCHES_EXEMPLE).indexOf(cfg.meta.sousTitre) >= 0) {
+    cfg.meta.sousTitre = ACCROCHES_EXEMPLE[cfg.jeu] || cfg.meta.sousTitre;
+    if ($("f-soustitre")) $("f-soustitre").value = cfg.meta.sousTitre;
+  }
+  document.querySelectorAll("[data-jeu]").forEach((e) => { e.hidden = e.dataset.jeu.split(" ").indexOf(cfg.jeu) < 0; });
+  rendreQuestions(null); rendreTrouve(null); rendreCas(null); rendreSons();
 }
 
 /* ---------- import Excel / CSV ---------- */
 const EN_TETES = ["question", "reponse_A", "reponse_B", "reponse_C", "reponse_D", "bonne", "indice", "info_cle", "niveau", "source", "theme"];
+const EN_TETES_CAS = ["theme", "titre", "contexte", "situation", "prop_A", "prop_B", "prop_C", "prop_D", "prop_E", "prop_F", "justes", "consequence_A", "consequence_B", "consequence_C", "consequence_D", "consequence_E", "consequence_F", "indice", "resultat", "regle", "reference", "et_si", "nuance"];
+function lignesVersCas(lignes) {
+  const tete = (lignes[0] || []).map(normEntete);
+  const col = (...noms) => { for (const nm of noms) { const i = tete.indexOf(nm); if (i >= 0) return i; } return -1; };
+  const L6 = "abcdef".split("");
+  const cP = L6.map((l, k) => col("prop_" + l, "proposition_" + l, "proposition_" + (k + 1)));
+  const cC = L6.map((l, k) => col("consequence_" + l, "consequence_" + (k + 1), "pourquoi_" + l));
+  const cJ = col("justes", "bonnes", "bonnes_reponses", "juste");
+  const cS = col("situation", "cas", "texte");
+  if (cS < 0 || cP[0] < 0 || cP[1] < 0 || cJ < 0) {
+    return { cas: [], erreurs: [], fatal: "Colonnes introuvables. La feuille « Cas pratiques » doit contenir au moins : situation, prop_A, prop_B, justes. Le plus simple est de repartir du modèle." };
+  }
+  const autres = { theme: col("theme", "categorie", "thematique"), titre: col("titre"), contexte: col("contexte", "qui", "expediteur"), indice: col("indice"), resultat: col("resultat"), regle: col("regle", "regle_a_retenir", "a_retenir"), reference: col("reference", "source", "ref"), etSi: col("et_si", "etsi"), nuance: col("nuance", "reponse_et_si") };
+  const cas = [], erreurs = [];
+  for (let r = 1; r < lignes.length; r++) {
+    const L = lignes[r] || [], v = (i) => (i < 0 ? "" : String(L[i] == null ? "" : L[i]).trim());
+    if (!L.some((x) => String(x == null ? "" : x).trim())) continue;
+    const n = r + 1, textes = cP.map(v);
+    if (!v(cS)) { erreurs.push("Ligne " + n + " : situation manquante."); continue; }
+    const presents = textes.map((x, k) => (x ? k : -1)).filter((k) => k >= 0);
+    if (presents.length < 2) { erreurs.push("Ligne " + n + " : il faut au moins 2 propositions."); continue; }
+    const lettres = v(cJ).toUpperCase().replace(/[^A-F1-6]/g, "").split("").map((c) => ("ABCDEF".indexOf(c) >= 0 ? "ABCDEF".indexOf(c) : "123456".indexOf(c)));
+    if (!lettres.length) { erreurs.push("Ligne " + n + " : colonne « justes » vide. Indiquez les lettres des propositions justes, par exemple A,C."); continue; }
+    if (lettres.some((k) => !textes[k])) { erreurs.push("Ligne " + n + " : « justes » désigne une proposition vide."); continue; }
+    if (presents.every((k) => lettres.indexOf(k) >= 0)) { erreurs.push("Ligne " + n + " : toutes les propositions sont justes ; il en faut au moins une fausse."); continue; }
+    const x = { uid: uid(), situation: v(cS), propositions: presents.map((k) => ({ texte: textes[k], juste: lettres.indexOf(k) >= 0, consequence: v(cC[k]) })) };
+    Object.keys(autres).forEach((f) => { x[f] = v(autres[f]); });
+    cas.push(x);
+  }
+  return { cas, erreurs, fatal: "" };
+}
 const EN_TETES_TROUVE = ["theme", "indice_1", "indice_2", "indice_3", "indice_4", "reponse", "faux_1", "faux_2", "faux_3", "info_cle", "source"];
 function lireCSV(txt) {
   txt = txt.replace(/^﻿/, "");
@@ -1924,12 +2206,13 @@ function lignesVersTrouve(lignes) {
   return { trouve, erreurs, fatal: "" };
 }
 function analyserFeuilles(feuilles) {
-  const res = { questions: [], trouve: [], erreurs: [], fatal: "" };
+  const res = { questions: [], trouve: [], cas: [], erreurs: [], fatal: "" };
   let reconnue = false;
   feuilles.forEach(({ nom, lignes }) => {
     const tete = (lignes[0] || []).map(normEntete);
     let r;
-    if (tete.indexOf("indice_1") >= 0) { r = lignesVersTrouve(lignes); r.trouve.forEach((x) => res.trouve.push(x)); }
+    if (tete.indexOf("situation") >= 0 || tete.indexOf("prop_a") >= 0) { r = lignesVersCas(lignes); r.cas.forEach((x) => res.cas.push(x)); }
+    else if (tete.indexOf("indice_1") >= 0) { r = lignesVersTrouve(lignes); r.trouve.forEach((x) => res.trouve.push(x)); }
     else if (tete.indexOf("question") >= 0 || tete.indexOf("enonce") >= 0 || tete.indexOf("intitule") >= 0) { r = lignesVersQuestions(lignes); r.questions.forEach((x) => res.questions.push(x)); }
     else return;
     reconnue = true;
@@ -1943,9 +2226,10 @@ function afficherBilanImport(res, nomFichier) {
   const zone = $("import-bilan"); zone.innerHTML = ""; zone.hidden = false;
   const p = document.createElement("p");
   if (res.fatal) { p.textContent = res.fatal; zone.appendChild(p); importEnAttente = null; return; }
-  const nq = res.questions.length, nt = res.trouve.length, morceaux = [];
+  const nq = res.questions.length, nt = res.trouve.length, nc = (res.cas || []).length, morceaux = [];
   if (nq) morceaux.push(nq + (nq > 1 ? " questions lues" : " question lue"));
   if (nt) morceaux.push(nt + (nt > 1 ? " concepts lus" : " concept lu"));
+  if (nc) morceaux.push(nc + (nc > 1 ? " cas lus" : " cas lu"));
   p.textContent = nomFichier + " : " + (morceaux.join(" et ") || "rien à importer") + (res.erreurs.length ? ", " + res.erreurs.length + (res.erreurs.length > 1 ? " lignes ignorées." : " ligne ignorée.") : ".");
   zone.appendChild(p);
   if (res.erreurs.length) {
@@ -1954,8 +2238,8 @@ function afficherBilanImport(res, nomFichier) {
     if (res.erreurs.length > 12) { const li = document.createElement("li"); li.textContent = "… et " + (res.erreurs.length - 12) + " autres."; ul.appendChild(li); }
     zone.appendChild(ul);
   }
-  if (!nq && !nt) { importEnAttente = null; return; }
-  importEnAttente = { questions: res.questions, trouve: res.trouve };
+  if (!nq && !nt && !nc) { importEnAttente = null; return; }
+  importEnAttente = { questions: res.questions, trouve: res.trouve, cas: res.cas || [] };
   const r = document.createElement("div"); r.className = "rangee"; r.style.marginTop = "10px";
   [["Remplacer le contenu actuel", "remplacer", "principal"], ["Ajouter à la suite", "ajouter", ""], ["Annuler", "annuler", "discret"]].forEach(([t, a, c]) => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = t; b.className = c; b.dataset.import = a; r.appendChild(b);
@@ -1988,6 +2272,13 @@ function telechargerModele() {
   const exT = [
     ["Géographie", "Cette ville n'est ni la plus grande ni la plus connue du pays.", "Elle a été construite de toutes pièces au XXe siècle.", "Elle a été choisie comme compromis entre deux grandes villes rivales.", "C'est la capitale de l'Australie.", "Canberra", "Sydney", "Melbourne", "Perth", "Canberra est la capitale depuis 1913, choisie comme compromis entre Sydney et Melbourne.", ""]
   ];
+  const exC = [
+    ["Accueil", "Le guichet de Lou", "Mina, développeuse", "Notre assistant Lou écrit ses réponses par IA. Son prénom et son portrait font croire à un vrai agent. Comment accueillir les visiteurs ?",
+      "Dire « Je suis une IA »", "L'annoncer dès le premier échange", "Signer « Lou, service client »", "Le préciser à la fin du dialogue", "", "", "A,B",
+      "", "", "La signature laisse croire qu'une personne répond.", "À la fin, le visiteur a déjà confié sa demande sans savoir à qui.", "", "",
+      "Que sait la personne qui lit le tout premier message ?", "Le visiteur sait à qui il parle avant de poser sa question.",
+      "Signaler clairement l'interaction avec une IA, au plus tard au premier échange.", "Règlement européen sur l'IA, art. 50", "Et si l'écran dit déjà « Discuter avec une IA » ?", "Si c'est évident pour une personne attentive, une deuxième annonce n'est pas nécessaire."]
+  ];
   const aide = [
     ["Mode d'emploi"], [""],
     ["Feuille « Questions » : une ligne par question à choix. Ne modifiez pas la première ligne."],
@@ -2002,6 +2293,12 @@ function telechargerModele() {
     [""],
     ["Feuille « Trouve avant la fin » : un concept par ligne, pour le Champion solo."],
     ["indice_1 à indice_4 : quatre indices, du plus difficile au plus facile. reponse : le concept à trouver. faux_1 à faux_3 : fausses propositions (2 au minimum)."],
+    [""],
+    ["Feuille « Cas pratiques » : un cas par ligne, pour le jeu Cas pratiques."],
+    ["situation : la situation de travail et la question posée (obligatoire). titre, contexte (qui parle, où) et theme sont facultatifs."],
+    ["prop_A à prop_F : les propositions (2 au minimum, 4 recommandées). justes : les lettres des propositions justes, par exemple A,C (obligatoire)."],
+    ["consequence_A à consequence_F : pour chaque proposition fausse, ce qui se passe si on la choisit. C'est ce qui fait apprendre de l'erreur."],
+    ["indice, resultat (ce que permet le bon choix), regle (à retenir), reference, et_si (un cas voisin) et nuance (sa réponse) : facultatifs mais conseillés."],
     [""], ["Supprimez les lignes d'exemple avant d'importer."]
   ];
   if (typeof XLSX !== "undefined") {
@@ -2012,6 +2309,9 @@ function telechargerModele() {
     const wt = XLSX.utils.aoa_to_sheet([EN_TETES_TROUVE].concat(exT));
     wt["!cols"] = [{ wch: 18 }, { wch: 44 }, { wch: 44 }, { wch: 44 }, { wch: 44 }, { wch: 22 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 60 }, { wch: 22 }];
     XLSX.utils.book_append_sheet(wb, wt, "Trouve avant la fin");
+    const wc = XLSX.utils.aoa_to_sheet([EN_TETES_CAS].concat(exC));
+    wc["!cols"] = EN_TETES_CAS.map((h) => ({ wch: h === "situation" ? 60 : /^(regle|resultat|nuance|consequence)/.test(h) ? 40 : 24 }));
+    XLSX.utils.book_append_sheet(wb, wc, "Cas pratiques");
     const wa = XLSX.utils.aoa_to_sheet(aide); wa["!cols"] = [{ wch: 110 }];
     XLSX.utils.book_append_sheet(wb, wa, "Mode d'emploi");
     const buf = XLSX.write(wb, { bookType: "xlsx", type: "array" });
@@ -2054,6 +2354,23 @@ function surSaisie(e) {
   if (t.dataset.manche) {
     cfg.champion.manches = ["sprint", "serie", "trouve"].filter((m) => { const c = document.querySelector('[data-manche="' + m + '"]'); return c && c.checked; });
     apresModif();
+    return;
+  }
+  if (t.dataset.k && t.dataset.f) {
+    const x = cfg.cas.find((y) => y.uid === t.dataset.k); if (!x) return;
+    const f = t.dataset.f, n = Number(f.slice(1));
+    if (/^j\d$/.test(f)) {
+      x.propositions[n].juste = t.checked;
+      const bloc = t.closest(".prop"); bloc.classList.toggle("juste", t.checked);
+      const cq = bloc.querySelector("textarea"); if (cq) cq.hidden = t.checked;
+    } else if (/^p\d$/.test(f)) x.propositions[n].texte = t.value;
+    else if (/^q\d$/.test(f)) x.propositions[n].consequence = t.value;
+    else x[f] = t.value;
+    const carte = t.closest(".q"), pb = problemeCas(x);
+    carte.querySelector(".q-titre").textContent = titreCas(x);
+    const et = carte.querySelector(".q-etat"); et.textContent = pb; et.hidden = !pb;
+    apresModif();
+    montrerCasApercu(x.uid);
     return;
   }
   if (t.dataset.t && t.dataset.f) {
@@ -2136,15 +2453,21 @@ $("import-bilan").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-import]"); if (!b) return;
   const a = b.dataset.import;
   if (a !== "annuler" && importEnAttente) {
-    const { questions, trouve } = importEnAttente;
+    const { questions, trouve, cas } = importEnAttente;
     if (questions.length) cfg.questions = a === "remplacer" ? questions : cfg.questions.concat(questions);
     if (trouve.length) cfg.trouve = a === "remplacer" ? trouve : cfg.trouve.concat(trouve);
+    if (cas.length) {
+      const vides = cfg.cas.every((x) => !String(x.situation || "").trim());
+      cfg.cas = a === "remplacer" || vides ? cas : cfg.cas.concat(cas);
+      if (cfg.jeu !== "cas" && !questions.length && !trouve.length) { cfg.jeu = "cas"; remplirFormulaire(); majTypeJeu(); }
+    }
     if (a === "remplacer") cfg.meta.exemple = false;
-    rendreQuestions(null); rendreTrouve(null); apresModif();
+    rendreQuestions(null); rendreTrouve(null); rendreCas(null); apresModif();
     const morceaux = [];
     if (questions.length) morceaux.push(questions.length + (questions.length > 1 ? " questions" : " question"));
     if (trouve.length) morceaux.push(trouve.length + (trouve.length > 1 ? " concepts" : " concept"));
-    toast(morceaux.join(" et ") + " importé" + (questions.length + trouve.length > 1 ? "s." : "."));
+    if (cas.length) morceaux.push(cas.length + " cas");
+    toast(morceaux.join(" et ") + " importé" + (questions.length + trouve.length + cas.length > 1 ? "s." : "."));
   }
   importEnAttente = null; $("import-bilan").hidden = true;
 });
@@ -2325,13 +2648,14 @@ $("fichier-edition").addEventListener("change", async (e) => {
   } catch (err) { toast("Ce fichier n'est pas une édition de quiz. Choisissez un fichier .json enregistré depuis l'atelier."); }
 });
 $("btn-exporter").addEventListener("click", () => {
-  const propre = configPropre(true), exclues = cfg.questions.length - propre.questions.length;
-  if (!propre.questions.length) { toast("Aucune question complète à exporter. Complétez au moins une question."); return; }
+  const propre = configPropre(true), enCas = cfg.jeu === "cas";
+  const exclues = enCas ? cfg.cas.length - propre.cas.length : cfg.questions.length - propre.questions.length;
+  if (enCas ? !propre.cas.length : !propre.questions.length) { toast(enCas ? "Aucun cas complet à exporter. Complétez au moins un cas (situation, 2 propositions, au moins une juste)." : "Aucune question complète à exporter. Complétez au moins une question."); return; }
   enregistrerFichier(slug(cfg.meta.titre) + ".html", construireExport(propre), "text/html").then((ok) => {
     if (!ok) return;
     toast("Jeu exporté. Tableau des scores : " + (propre.scores && propre.scores.actif ? "activé." : "désactivé (à activer dans l'onglet Scores).")
-      + (pointsQualite ? " " + pointsQualite + (pointsQualite > 1 ? " conseils de qualité restent" : " conseil de qualité reste") + " à lire (onglet Questions)." : "")
-      + (exclues ? " " + exclues + (exclues > 1 ? " questions incomplètes ont été laissées de côté." : " question incomplète a été laissée de côté.") : ""));
+      + (pointsQualite ? " " + pointsQualite + (pointsQualite > 1 ? " conseils de qualité restent" : " conseil de qualité reste") + " à lire (onglet " + (enCas ? "Cas" : "Questions") + ")." : "")
+      + (exclues ? " " + exclues + (enCas ? (exclues > 1 ? " cas incomplets ont été laissés de côté." : " cas incomplet a été laissé de côté.") : (exclues > 1 ? " questions incomplètes ont été laissées de côté." : " question incomplète a été laissée de côté.")) : ""));
   });
 });
 $("btn-nouveau").addEventListener("click", (e) => {
@@ -2384,14 +2708,19 @@ $("bienvenue").addEventListener("click", (e) => {
       cfg.jeu = typeChoisi; toutRafraichir();
     }
     ongletActif = "questions"; majOnglets(); fermerBienvenue();
-    if (cfg.questions.length === 1 && !String(cfg.questions[0].enonce || "").trim()) {
+    if (cfg.jeu === "cas") {
+      if (cfg.cas.length === 1 && !String(cfg.cas[0].situation || "").trim()) {
+        rendreCas(cfg.cas[0].uid);
+        setTimeout(() => { const f = document.querySelector("#liste-cas input[type=text], #liste-cas textarea"); if (f) try { f.focus(); } catch (er) {} }, 50);
+      }
+    } else if (cfg.questions.length === 1 && !String(cfg.questions[0].enonce || "").trim()) {
       rendreQuestions(cfg.questions[0].uid);
       setTimeout(() => { const f = document.querySelector("#liste-questions textarea, #liste-questions input[type=text]"); if (f) try { f.focus(); } catch (er) {} }, 50);
     }
   } else if (t.dataset.bv === "exemple") {
     if (typeChoisi !== cfg.jeu) { cfg.jeu = typeChoisi; toutRafraichir(); }
     ongletActif = "questions"; majOnglets(); fermerBienvenue();
-    toast("Jouez une partie dans l'aperçu à droite, puis modifiez les questions pour voir le résultat.");
+    toast("Jouez une partie dans l'aperçu à droite, puis modifiez " + (cfg.jeu === "cas" ? "les cas" : "les questions") + " pour voir le résultat.");
   }
 });
 $("bienvenue").addEventListener("cancel", () => { try { localStorage.setItem(CLE_ACCUEIL, "1"); } catch (e) {} });

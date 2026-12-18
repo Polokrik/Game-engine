@@ -6,9 +6,9 @@ Version 0.2 · 2026-11-26 · **À consulter quand la personne demande comment cr
 Un outil interne qui crée des jeux de connaissances en HTML. L'auteur saisit ou importe son contenu, règle l'habillage, joue l'aperçu, puis exporte **un fichier HTML autonome**. Adresse de l'Atelier : `[à compléter]`.
 
 ## [ATEL-2] Créer un jeu en 8 étapes
-1. **Ouvrir l'Atelier.** Une fenêtre « 4 étapes » s'ouvre au premier lancement (on la revoit avec « Comment ça marche ? ») : choisir le jeu (Quiz à paliers ou Champion solo), puis « Commencer mon jeu » (page vide) ou « Découvrir avec l'exemple ». Le **Type de jeu** se change aussi en haut de l'écran.
+1. **Ouvrir l'Atelier.** Une fenêtre « 4 étapes » s'ouvre au premier lancement (on la revoit avec « Comment ça marche ? ») : choisir le jeu (Quiz à paliers, Champion solo ou Cas pratiques), puis « Commencer mon jeu » (page vide) ou « Découvrir avec l'exemple ». Le **Type de jeu** se change aussi en haut de l'écran.
 2. **Identité visuelle** (troisième onglet) : titre, phrase d'accroche, message de fin ; couleurs (palettes prêtes ou codes hexadécimaux, et palettes de marque enregistrables) ; police ; logo (2 Mo au maximum).
-3. **Questions** (premier onglet) : saisir les questions une par une, ou importer un fichier Excel ([ATEL-3]). Un panneau « Contrôle qualité » et des pastilles orange signalent des conseils sur la forme : info clé manquante, négation dans l'énoncé, réponses identiques, bonne réponse nettement plus longue, thème trop petit… Ce sont des conseils, ils ne bloquent pas l'export.
+3. **Questions** (premier onglet) : saisir les questions une par une, ou importer un fichier Excel ([ATEL-3]). Un panneau « Contrôle qualité » et des pastilles orange signalent des conseils sur la forme : info clé manquante, négation dans l'énoncé, réponses identiques, bonne réponse nettement plus longue, thème trop petit… Ce sont des conseils, ils ne bloquent pas l'export. Pour les Cas pratiques, le premier onglet s'appelle **Cas** : un cas = un titre, une situation, 3 à 6 propositions avec une case « Juste » et, pour chaque fausse, sa conséquence ; puis l'indice, le résultat, la règle, la référence et le « Et si… ? ».
 4. **Règles** (deuxième onglet) : les règles du jeu choisi ([ATEL-4]).
 5. **Sons** (quatrième onglet) : activer ou non les sons, régler le volume, remplacer un son par un autre fichier. **Scores** (cinquième onglet) : activer le tableau des scores si le jeu est hébergé sur SharePoint ([ATEL-5]).
 6. **Aperçu** : à droite de l'écran ; c'est le vrai jeu, on peut y jouer. Le menu « Afficher » saute à un écran précis.
@@ -16,10 +16,10 @@ Un outil interne qui crée des jeux de connaissances en HTML. L'auteur saisit ou
 8. **Exporter le jeu (.html)** : télécharge le jeu autonome, prêt à publier ([ATEL-6]).
 
 ## [ATEL-3] Importer le contenu depuis Excel
-1. Dans l'onglet Questions : **Télécharger le modèle Excel**. Le modèle contient trois feuilles : « Questions », « Trouve avant la fin » (pour le Champion solo) et « Mode d'emploi ».
+1. Dans l'onglet Questions : **Télécharger le modèle Excel**. Le modèle contient quatre feuilles : « Questions », « Trouve avant la fin » (pour le Champion solo), « Cas pratiques » et « Mode d'emploi ». Un fichier qui ne contient que des cas fait passer l'édition en Cas pratiques.
 2. Remplir les feuilles. Les colonnes attendues sont décrites dans [JEU-6]. Supprimer les lignes d'exemple.
 3. **Importer un fichier** : choisir le fichier `.xlsx` ou `.csv`. Pour un CSV, le séparateur peut être une virgule, un point-virgule ou une tabulation.
-4. L'Atelier affiche un bilan : nombre de questions et de concepts lus, et la liste des lignes ignorées avec la raison (« ligne 7 : pas de bonne réponse »).
+4. L'Atelier affiche un bilan : nombre de questions, de concepts et de cas lus, et la liste des lignes ignorées avec la raison (« ligne 7 : pas de bonne réponse »).
 5. Choisir **Remplacer le contenu actuel** ou **Ajouter à la suite**.
 
 Un tableau fourni par l'assistant se copie dans la feuille du modèle, en gardant les noms de colonnes de la première ligne.
@@ -40,6 +40,10 @@ Un tableau fourni par l'assistant se copie dans la feuille du modèle, en gardan
 - La série : bonnes réponses d'affilée (4 par défaut), questions au maximum.
 - Trouve avant la fin : concepts par partie (3 par défaut), pénalité pour une mauvaise réponse (1 point par défaut ; à garder à 1 au moins, sinon tenter dès le premier indice est toujours le plus rentable).
 - Reposer plus tard une question ratée.
+
+**Cas pratiques**
+- Mélanger l'ordre des propositions à chaque partie.
+- Proposer un indice (le bouton n'apparaît que si le cas en a un).
 
 ## [ATEL-5] Sons, tableau des scores, habillage
 - **Sons** : facultatifs. Le joueur est prévenu avant de commencer et choisit « avec » ou « sans » ; un bouton « Son » permet de couper à tout moment.

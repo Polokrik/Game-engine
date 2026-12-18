@@ -19,7 +19,7 @@ Cet index dit dans quel fichier et dans quelle section chercher. Chaque section 
 | Les pièges courants dans le choix d'un format | 01-diagnostic-et-choix | [DIAG-7] |
 | Construire une vidéo, un atelier, un séminaire, un hackathon, un accompagnement, une aide-mémoire, un module Rise | 03-construire-par-format | [CONS-1] à [CONS-9] |
 | Prévoir des rappels après la formation | 03-construire-par-format | [CONS-10] |
-| Rédiger les questions ou les concepts d'un jeu | 04-remplir-un-jeu | [JEU-1] à [JEU-8] |
+| Rédiger les questions, les concepts ou les cas d'un jeu | 04-remplir-un-jeu | [JEU-1] à [JEU-9] |
 | Le tableau exact à fournir pour l'import | 04-remplir-un-jeu | [JEU-6] |
 | Utiliser l'Atelier, importer un fichier, publier un jeu | 05-guide-atelier | [ATEL-1] à [ATEL-7] |
 | Trames de réponse (brief, plan de module, synthèse) | 06-gabarits | [GAB-1] à [GAB-6] |
@@ -41,6 +41,7 @@ Cet index dit dans quel fichier et dans quelle section chercher. Chaque section 
 - **Atelier de jeux** : l'outil interne qui crée des jeux de connaissances en HTML à partir d'un contenu saisi ou importé.
 - **Quiz à paliers** : un jeu de questions à choix, avec une échelle de gains qui monte à chaque bonne réponse.
 - **Champion solo** : un jeu en trois manches (Sprint, La série, Trouve avant la fin).
+- **Cas pratiques** : un jeu de situations de travail ; le joueur choisit les propositions justes, chaque erreur affiche sa conséquence.
 - **Info clé** : une ou deux phrases affichées après chaque réponse, pour expliquer ce qu'il faut retenir.
 - **Thème** : le sujet d'une question, utilisé par le Champion solo pour regrouper les questions.
 - **Niveau** : 1, 2 ou 3 ; dans le Champion solo, c'est le nombre de points d'une bonne réponse.

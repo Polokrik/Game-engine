@@ -55,7 +55,7 @@ ENTETE = ('<!doctype html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
           '</head>\n<body>\n')
 
 modele = (ici / "atelier.src.html").read_text(encoding="utf-8")
-code = (ici / "src" / "commun.js").read_text(encoding="utf-8") + "\n" + (ici / "src" / "champion.js").read_text(encoding="utf-8")
+code = "\n".join((ici / "src" / f).read_text(encoding="utf-8") for f in ("commun.js", "champion.js", "cas.js"))
 assert "</script" not in code
 
 if args.sans_sons:

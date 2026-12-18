@@ -5,8 +5,8 @@ Version 0.2 · 2026-11-26 · **À consulter pour transformer un document en ques
 ## [JEU-1] Ce qu'il faut avant d'écrire
 **À retenir : pas de document source, pas de questions.** Ne rédige rien avant d'avoir :
 1. le **document source** (collé dans la conversation ou joint), avec son nom et sa date ou version ;
-2. le **jeu visé** : Quiz à paliers ou Champion solo ;
-3. le **nombre de questions** souhaité ;
+2. le **jeu visé** : Quiz à paliers, Champion solo ou Cas pratiques ;
+3. le **nombre de questions** (ou de cas) souhaité ;
 4. pour le Champion solo : les **thèmes** ;
 5. le **public** et son niveau de départ.
 
@@ -44,6 +44,11 @@ Si la personne n'a pas de document, ne devine pas le contenu : demande une sourc
 - Colonne `niveau` : 1, 2 ou 3, soit le nombre de points. Répartition de pouce : environ la moitié en niveau 1, un tiers en niveau 2, le reste en niveau 3.
 - « Trouve avant la fin » : **5 concepts ou plus**, pour que les parties varient (3 par partie par défaut).
 
+**Cas pratiques**
+- **4 à 8 cas** ; au-delà de 12, la partie est trop longue. Les cas sont posés dans l'ordre du fichier.
+- 4 propositions par cas de préférence ; varier le nombre de justes d'un cas à l'autre (1, 2 ou 3), pour que le joueur ne devine pas.
+- Rédaction d'un cas : [JEU-9].
+
 ## [JEU-5] Écrire un concept « Trouve avant la fin »
 **À retenir : un concept, quatre indices qui se précisent, une réponse unique.**
 - Le **concept** est une notion que l'on peut désigner par un nom : une règle, un outil, une étape, un terme.
@@ -74,6 +79,16 @@ Si la personne n'a pas de document, ne devine pas le contenu : demande une sourc
 |---|---|---|---|---|---|---|---|---|---|---|
 | Thème | Le plus difficile | … | … | Le plus facile | Le concept | Fausse | Fausse | Fausse | 1 ou 2 phrases | Document, §x |
 
+**Tableau 3 : cas pratiques** (feuille « Cas pratiques »)
+
+| theme | titre | contexte | situation | prop_A | prop_B | prop_C | prop_D | prop_E | prop_F | justes | consequence_A | consequence_B | consequence_C | consequence_D | consequence_E | consequence_F | indice | resultat | regle | reference | et_si | nuance |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Thème | Le guichet de Lou | Lou, conseillère | Situation, puis la question ? | Proposition | Proposition | Proposition | Proposition | | | A,C | | Pourquoi B est une erreur | | Pourquoi D est une erreur | | | Aide | Ce que donnent les justes | La règle | Document, §x | Et si… ? | Ce qui change |
+
+- `prop_E` et `prop_F` peuvent rester vides ; il faut au moins 2 propositions (4 recommandées).
+- `justes` : les lettres des propositions justes, séparées par une virgule (par exemple `A,C`). Au moins une juste et au moins une fausse.
+- `consequence_X` : seulement pour les propositions fausses.
+
 **Comment livrer**
 1. Fournis **un tableau par message, 10 lignes au plus**, puis demande : « Je continue avec les 10 suivantes ? »
 2. Après chaque tableau, ajoute un **tableau de vérification** : numéro de la ligne et **passage exact du document** qui justifie la bonne réponse (copié mot pour mot, avec sa localisation). Ce tableau sert à la relecture : il ne s'importe pas.
@@ -92,6 +107,7 @@ Si la personne n'a pas de document, ne devine pas le contenu : demande une sourc
 - [ ] Chaque ligne a sa référence source et son passage dans le tableau de vérification.
 - [ ] Les noms de colonnes sont exacts.
 - [ ] Les thèmes ont 8 questions au moins (Champion solo).
+- [ ] Chaque proposition fausse d'un cas a sa conséquence, et chaque cas a sa règle (Cas pratiques).
 - [ ] Rien n'est inventé : ce qui n'est pas dans le document est marqué « à confirmer ».
 
 ## [JEU-8] Cas particuliers
@@ -102,3 +118,14 @@ Si la personne n'a pas de document, ne devine pas le contenu : demande une sourc
 - **Jargon** : explique le terme dans l'info clé.
 - **Données personnelles** : ne les reprends pas dans les questions.
 - **Demande d'une question ouverte, d'une image, d'un tri ou d'un ordre à reconstituer** : ces formats n'existent pas encore ([FORM-5]). Propose une question à choix équivalente.
+
+## [JEU-9] Écrire un cas pratique
+**À retenir : une vraie situation de travail, une décision à prendre, une règle qui la justifie.**
+- La **situation** décrit qui, où et quel problème, en 2 à 4 phrases (450 caractères au plus), puis finit par une question : « Que lui conseiller ? », « Que faites-vous ? ».
+- Les **propositions** sont des actions, pas des définitions. Les fausses sont des erreurs que les gens font vraiment ; aucune n'est absurde.
+- La **conséquence** d'une proposition fausse dit ce qui se passerait et pourquoi c'est une erreur, en 1 ou 2 phrases. C'est elle qui fait apprendre.
+- Les justes et les fausses ont à peu près la même longueur.
+- Le **résultat** dit ce que produisent les bonnes propositions, concrètement.
+- La **règle** énonce le principe en une phrase, avec sa **référence** dans le document.
+- Le **« Et si… ? »** change un détail de la situation et dit ce que cela change à la réponse : il évite d'appliquer la règle sans réfléchir. Facultatif.
+- Rien n'est inventé : une conséquence ou une règle que le document ne donne pas est marquée « à confirmer ».

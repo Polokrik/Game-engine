@@ -12,7 +12,7 @@ Version 0.2 · 2026-11-26 · **À consulter pour savoir ce que les outils font o
 - Les auteurs sont **responsables de leurs jeux** : contenu, info clé, mise à jour.
 - Adresse officielle de l'Atelier pour les équipes : `[à compléter]`.
 
-## [FORM-2] Les deux jeux disponibles
+## [FORM-2] Les trois jeux disponibles
 
 **Quiz à paliers**
 - Principe : questions à choix dans l'ordre donné, une échelle de gains qui monte à chaque bonne réponse, une info clé après chaque réponse.
@@ -32,7 +32,16 @@ Version 0.2 · 2026-11-26 · **À consulter pour savoir ce que les outils font o
 - Durée et volume : 5 à 10 minutes ; 24 à 40 questions au total réparties en thèmes de 8 questions au moins, et 5 concepts ou plus pour « Trouve avant la fin ».
 - Contenu à fournir : questions avec thème et niveau (1 à 3) ; concepts avec 4 indices, la réponse, 2 à 3 fausses propositions, une info clé.
 
-**Points communs aux deux jeux**
+**Cas pratiques**
+- Principe : une suite de situations de travail. Pour chacune, le joueur choisit les propositions justes parmi 3 à 6 ; le nombre à trouver est affiché. Une erreur affiche sa conséquence (ce qui se passerait, et pourquoi c'est une erreur) ; les bons choix restent acquis et le joueur corrige. Une fiche résultat donne ensuite les bonnes propositions, leur effet, la règle à retenir avec sa référence et un « Et si… ? » qui nuance.
+- Sert à : **appliquer** une règle à une situation, et pas seulement la reconnaître. C'est le jeu à proposer quand le besoin est de décider ou d'agir correctement.
+- Score : 10 points par bonne proposition trouvée du premier coup.
+- Réglages : mélanger l'ordre des propositions ; proposer un indice.
+- Fin de partie : total, nombre de cas réussis du premier coup, et mémo « Les règles à retenir », cas ratés en premier.
+- Durée et volume : environ 1 minute 15 par cas ; 4 à 8 cas.
+- Contenu à fournir : pour chaque cas, une situation qui finit par une question, 3 à 6 propositions dont au moins une juste et au moins une fausse, la conséquence de chaque fausse, le résultat obtenu avec les justes, la règle et sa référence ; facultatifs : titre, contexte, thème, indice, « Et si… ? » et sa nuance.
+
+**Points communs aux trois jeux**
 - Sons facultatifs : le joueur est prévenu et choisit de jouer avec ou sans ; un bouton permet de les couper. Musique d'ambiance en option, avec son propre bouton de coupure, qui s'efface pendant les effets.
 - Chrono facultatif.
 - **Tableau des scores façon arcade : une option**, désactivée par défaut. Le joueur entre 3 initiales ou un pseudo généré, selon le réglage ; un filtre refuse les insultes courantes. Les scores restent dans le navigateur du joueur : ils ne sont pas partagés entre les joueurs. **Ils ne sont conservés que si l'hébergement autorise le stockage du navigateur.** Constaté : sur SharePoint (page HTML ou dossier), la page est affichée dans un cadre isolé qui bloque ce stockage, et les scores ne durent alors que le temps de la visite. Même limite pour les records et la maîtrise par thème du Champion solo. Inutile dans Rise ou le LMS.
@@ -80,4 +89,4 @@ Limites actuelles :
 - Les polices Office ne s'affichent que si elles sont installées sur le poste du joueur.
 - Un jeu exporté est une copie figée : pour le modifier, il faut le modifier dans l'Atelier (à partir du fichier d'édition `.json`), le ré-exporter et remplacer le fichier.
 
-**Pas encore disponibles** (tu peux les mentionner comme « à venir », jamais comme utilisables) : tri de cartes, ordonnancement d'étapes, association, repérage d'erreurs sur image, scénario à choix, **cas pratiques** (situation, plusieurs bonnes propositions, conséquence de chaque erreur, « Et si… ? »), **récit à décisions** (histoire en scènes avec choix et conséquences), dialogue, enquête, escape game.
+**Pas encore disponibles** (tu peux les mentionner comme « à venir », jamais comme utilisables) : tri de cartes, ordonnancement d'étapes, association, repérage d'erreurs sur image, scénario à choix, **récit à décisions** (histoire en scènes avec choix et conséquences), dialogue, enquête, escape game.

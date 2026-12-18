@@ -17,7 +17,7 @@ Règle commune : **un module, un atelier ou un jeu vise un seul objectif observa
 - **Quand** : après l'explication, pour faire retrouver ce qui vient d'être vu.
 - **Place** : à la fin d'une partie du module, ou en rappel quelques jours plus tard.
 - **Durée** : 5 à 10 minutes ; 10 à 20 questions pour le Quiz à paliers.
-- **Choisir le jeu** : Quiz à paliers pour une série de connaissances à restituer ; Champion solo quand il y a plusieurs thèmes, ou des notions que l'on peut deviner à partir d'indices.
+- **Choisir le jeu** : Quiz à paliers pour une série de connaissances à restituer ; Champion solo quand il y a plusieurs thèmes, ou des notions que l'on peut deviner à partir d'indices ; Cas pratiques quand il faut appliquer une règle à des situations de travail.
 - **À éviter** : un jeu qui introduit des notions que le module n'a pas présentées ; un jeu comme seule évaluation, puisque son score ne remonte pas au LMS ([FORM-3]).
 - **Contenu** : voir [JEU-1] à [JEU-8].
 
