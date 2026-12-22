@@ -8,7 +8,7 @@ const OUT = process.argv[2] || '.';
   const p = await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push('CONSOLE '+m.text()); });
   await p.goto(URL); await p.waitForTimeout(1200);
   // 1. novice : choisit « Cas pratiques » dans l'accueil, part de l'exemple
-  await p.click('#bienvenue [data-type="cas"]'); await p.click('#bienvenue [data-bv="exemple"]'); await p.waitForTimeout(800);
+  await p.click('#bienvenue [data-type="cas"]'); await p.click('#bienvenue [data-bv="exemple"]'); await p.waitForTimeout(800); /* ce test vérifie l'habillage standard */ await p.click('#tab-identite'); await p.selectOption('#f-habillage', 'standard'); await p.click('#tab-questions'); await p.waitForTimeout(500);
   console.log('1. type :', await p.inputValue('#f-jeu'), '| onglet :', (await p.locator('.onglets [aria-selected=true]').textContent()).trim(), '| cartes :', await p.locator('#liste-cas details').count(), '| liste questions cachée :', await p.locator('#liste-questions').isHidden());
   console.log('   qualité :', (await p.locator('#controle-qualite').innerText()).split('\n').slice(0,3).join(' | '));
   const sc = p.locator('#scene');

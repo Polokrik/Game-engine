@@ -42,6 +42,7 @@ Un tableau fourni par l'assistant se copie dans la feuille du modèle, en gardan
 - Reposer plus tard une question ratée.
 
 **Cas pratiques**
+- Habillage (onglet Identité visuelle) : **Origami** (renard facteur, lettres et timbres) ou **Standard** (couleurs, police et logo de la charte). Pour Origami : surtitre de la couverture, nom du renard, nom du référentiel affiché devant chaque référence (par exemple « AI Act »), et l'option « avion de papier » après chaque lettre réussie.
 - Mélanger l'ordre des propositions à chaque partie.
 - Proposer un indice (le bouton n'apparaît que si le cas en a un).
 

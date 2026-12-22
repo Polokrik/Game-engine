@@ -65,7 +65,24 @@ else:
     if manquants:
         print("ATTENTION, sons absents de sons/ :", ", ".join(manquants))
 
+def origami_js():
+    """Habillage « Origami » des Cas pratiques : feuille de style, script du jeu, pictogrammes, images et polices."""
+    d = ici / "origami"
+    mimes = {".webp": "image/webp", ".woff2": "font/woff2"}
+    fichiers = {f.stem: "data:" + mimes[f.suffix] + ";base64," + base64.b64encode(f.read_bytes()).decode()
+                for f in sorted(d.iterdir()) if f.suffix in mimes}
+    o = {
+        "css": (ici / "src" / "origami.css").read_text(encoding="utf-8"),
+        "js": (ici / "src" / "origami-jeu.js").read_text(encoding="utf-8"),  # ne doit pas contenir de balise de fin de script
+        "icones": json.loads((d / "icones.json").read_text(encoding="utf-8")),
+        "licences": (d / "LICENCES.txt").read_text(encoding="utf-8"),
+        "fichiers": fichiers,
+    }
+    assert "</script" not in o["js"] and "</style" not in o["css"]
+    return "var ORIGAMI = " + json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"
+
 t = remplacer(modele, "/*SONS_DEBUT*/", "/*SONS_FIN*/", sons)
+t = remplacer(t, "/*ORIGAMI_DEBUT*/", "/*ORIGAMI_FIN*/", origami_js())
 t = remplacer(t, "/*MOTEURS_DEBUT*/", "/*MOTEURS_FIN*/", code)
 page = ENTETE + t + "\n</body>\n</html>\n"
 mode = "sans sons" if args.sans_sons else "avec sons"

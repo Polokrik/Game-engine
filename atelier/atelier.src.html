@@ -107,6 +107,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
 .q[open]>summary{border-bottom:1px solid var(--trait)}
 .q-corps{padding:14px;display:flex;flex-direction:column;gap:12px}
 .reponses{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.og-zone[hidden],.hors-origami[hidden]{display:none}
 .cas-zone{display:flex;flex-direction:column;gap:12px}
 .prop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:10px;border:1px solid var(--trait);border-radius:8px}
 .prop .coche{white-space:nowrap}
@@ -206,13 +207,31 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
 
       <!-- IDENTITÉ -->
       <div class="panneau" id="p-identite" role="tabpanel" aria-labelledby="tab-identite">
+        <div class="bloc" data-jeu="cas" hidden>
+          <h2>Habillage</h2>
+          <label class="champ"><span>Habillage du jeu</span>
+            <select id="f-habillage" data-c="habillage">
+              <option value="origami">Origami : le renard facteur, lettres, timbres et avion de papier</option>
+              <option value="standard">Standard : vos couleurs, votre police et votre logo</option>
+            </select>
+          </label>
+          <div class="og-zone">
+            <p class="aide">L'habillage Origami a son propre décor : les couleurs, la police et le logo ci-dessous ne s'appliquent pas. Chaque cas devient une lettre, chaque proposition un timbre.</p>
+            <div class="grille">
+              <label class="champ"><span>Surtitre de la couverture</span><input type="text" id="f-og-surtitre" data-c="origami.surtitre" maxlength="40" placeholder="Par exemple Mission AI Act"></label>
+              <label class="champ"><span>Nom du renard</span><input type="text" id="f-og-perso" data-c="origami.personnage" maxlength="24" placeholder="Nori"></label>
+            </div>
+            <label class="champ"><span>Nom du référentiel (affiché devant la référence de chaque règle)</span><input type="text" id="f-og-ref" data-c="origami.referentiel" maxlength="40" placeholder="Par exemple AI Act, Code du travail, RGPD"></label>
+            <label class="coche"><input type="checkbox" id="f-og-vol" data-c="origami.vol"><span>Après chaque lettre réussie, faire lancer l'avion de papier vers la boîte aux lettres (mini-jeu d'adresse, avec un vol automatique)</span></label>
+          </div>
+        </div>
         <div class="bloc">
           <h2>Textes</h2>
           <label class="champ"><span>Titre du jeu</span><input type="text" id="f-titre" data-c="meta.titre" maxlength="80"></label>
           <label class="champ"><span>Phrase d'accroche</span><input type="text" id="f-soustitre" data-c="meta.sousTitre" maxlength="160"></label>
           <label class="champ"><span>Message de fin de partie</span><textarea id="f-fin" data-c="meta.messageFin" rows="2"></textarea></label>
         </div>
-        <div class="bloc">
+        <div class="bloc hors-origami">
           <h2>Couleurs</h2>
           <div class="rangee palettes" id="palettes"></div>
           <p class="aide">Collez le code hexadécimal de votre charte (avec ou sans #), ou choisissez la couleur avec le sélecteur.</p>
@@ -234,7 +253,7 @@ input.hex{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:
             <p class="aide">Les palettes restent dans ce navigateur. Elles sont aussi ajoutées aux fichiers d'édition (.json) que vous enregistrez : en rouvrant l'un d'eux ailleurs, vous les retrouvez.</p>
           </div>
         </div>
-        <div class="bloc">
+        <div class="bloc hors-origami">
           <h2>Style</h2>
           <div class="grille">
             <label class="champ"><span>Police</span>
@@ -495,6 +514,9 @@ var SONS_DEFAUT = {};
 var SONS_QPUC = {};
 var SONS_AMBIANCE = {};
 /*SONS_FIN*/
+/*ORIGAMI_DEBUT*/
+var ORIGAMI = null;
+/*ORIGAMI_FIN*/
 </script>
 <script>
 /*MOTEURS_DEBUT*/
@@ -1326,6 +1348,8 @@ function editionExemple() {
     jeu: "quiz",
     champion: reglesChampion(),
     casRegles: { melanger: true, indice: true },
+    habillage: "origami",
+    origami: { surtitre: "Cas pratiques", personnage: "Nori", referentiel: "", vol: true },
     cas: casExemple(),
     trouve: trouvesExemple(),
     scores: { actif: false, mode: "initiales", taille: 10, motsInterdits: [] },
@@ -1390,8 +1414,11 @@ function editionVide() {
   e.champion = reglesChampion();
   e.casRegles = { melanger: true, indice: true };
   e.cas = [casVide()];
+  e.habillage = "origami";
+  e.origami = origamiDefaut();
   return e;
 }
+function origamiDefaut() { return { surtitre: "", personnage: "Nori", referentiel: "", vol: true }; }
 function questionVide() { return { uid: uid(), enonce: "", reponses: ["", "", "", ""], bonne: 0, indice: "", infoCle: "", source: "", theme: "", niveau: "" }; }
 
 let cfg = chargerBrouillon() || editionExemple();
@@ -1423,7 +1450,7 @@ function configPropre(seulementValides) {
   c.cas = (seulementValides ? c.cas.filter((x) => !problemeCas(x)) : c.cas).map((x) => { delete x.uid; return x; });
   if (seulementValides) {
     /* le jeu exporté n'emporte que le contenu de son type */
-    if (c.jeu === "cas") { c.questions = []; c.trouve = []; } else { delete c.cas; delete c.casRegles; }
+    if (c.jeu === "cas") { c.questions = []; c.trouve = []; } else { delete c.cas; delete c.casRegles; delete c.habillage; delete c.origami; }
     const gardees = slotsDuJeu(c.jeu).map((s) => s.cle);
     Object.keys(c.sons.pistes).forEach((k) => { if (gardees.indexOf(k) < 0) delete c.sons.pistes[k]; });
   }
@@ -1477,6 +1504,8 @@ function normaliser(c) {
     sons: normaliserSons(c.sons, base.sons),
     jeu: c.jeu === "champion" || c.jeu === "cas" ? c.jeu : "quiz",
     casRegles: Object.assign({}, base.casRegles, c.casRegles || {}),
+    habillage: c.habillage === "standard" ? "standard" : "origami",
+    origami: Object.assign({}, base.origami, c.origami || {}),
     cas: [],
     champion: normaliserChampion(c.champion, base.champion),
     scores: normaliserScores(c.scores, base.scores),
@@ -1560,8 +1589,36 @@ async function enregistrerFichier(nom, donnees, mime) {
 }
 
 /* ---------- export du jeu autonome ---------- */
+function estOrigami(c) { return c.jeu === "cas" && c.habillage !== "standard" && typeof ORIGAMI === "object" && ORIGAMI; }
+/* Page complète du jeu Cas pratiques en habillage Origami (repris du jeu Le Bon Pli). */
+function pageOrigami(c, options) {
+  const f = ORIGAMI.fichiers, j = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+  const css = ORIGAMI.css.replace(/%%([a-z0-9-]+)%%/g, (m, k) => f[k] || "");
+  return [
+    "<!doctype html>", '<html lang="fr">', "<head>", '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '<meta name="theme-color" content="#f5d6a5">',
+    "<title>" + echapper(c.meta.titre || "Cas pratiques") + "</title>",
+    "<style>" + css + "</style>", "</head>", "<body>",
+    '<div id="game"><header id="hud"></header><main id="stage"></main><div id="fx" aria-hidden="true"></div>',
+    '<div id="live" class="sr" role="status" aria-live="polite"></div><div id="storage" hidden></div></div>',
+    '<dialog id="dialog" aria-labelledby="dtitle"></dialog>',
+    "<noscript>Activez JavaScript pour jouer.</noscript>",
+    "<script>",
+    "/* Jeu autonome produit par l'Atelier de jeux (Cas pratiques, habillage Origami). Tout le contenu est dans CONFIG. */",
+    "var CONFIG = " + j(c) + ";",
+    "var OG_IMG = " + j({ renard: f.renard, boite: f.boite, avion: f.avion, grue: f.grue }) + ";",
+    "var OG_ICONS = " + j(ORIGAMI.icones) + ";",
+    "var OG_LICENCES = " + j(ORIGAMI.licences) + ";",
+    "window.OG_OPTIONS = " + j(options || {}) + ";",
+    "/* Suivi de l'apprenant : reçoit 'debut', 'reponse' et 'fin' (avec le score). */",
+    "function suivi(type, donnees) {}",
+    "<\/script>", "<script>", ORIGAMI.js, "<\/script>", "</body>", "</html>"
+  ].join("\n");
+}
 function construireExport(c) {
   if (c.sons && c.sons.actif === false) c.sons = { actif: false, pistes: {} };
+  if (estOrigami(c)) { c.sons = { actif: c.sons ? c.sons.actif !== false : true }; return pageOrigami(c, { persistance: true }); }
   const champion = c.jeu === "champion", estCas = c.jeu === "cas";
   const json = JSON.stringify(c).replace(/</g, "\\u003c");
   const code = (champion ? [fabriquerEl, appliquerTheme, creerAmbiance, creerMoteurSons, creerTableauScores, vueTableauScores, mountChampion]
@@ -1587,9 +1644,27 @@ function construireExport(c) {
 
 /* ---------- aperçu ---------- */
 const racineOmbre = $("scene").attachShadow({ mode: "open" });
+const LARGEUR_ORIGAMI = 1280;
+function cadrerOrigami() {
+  const fr = racineOmbre.querySelector("iframe"); if (!fr) return;
+  const sc = $("scene"), l = sc.clientWidth || 600, h = sc.clientHeight || 600, k = Math.min(1, l / LARGEUR_ORIGAMI);
+  fr.style.width = (l / k) + "px"; fr.style.height = (h / k) + "px"; fr.style.transform = "scale(" + k + ")";
+}
+new ResizeObserver(cadrerOrigami).observe($("scene"));
 function monterApercu() {
   if (partie) partie.detruire();
+  partie = null;
   while (racineOmbre.firstChild) racineOmbre.removeChild(racineOmbre.firstChild);
+  const propre = configPropre(true);
+  if (estOrigami(propre)) {
+    const fr = document.createElement("iframe");
+    fr.title = "Aperçu du jeu";
+    fr.setAttribute("style", "border:0;display:block;transform-origin:0 0;background:#f6d69d");
+    propre.sons = { actif: propre.sons ? propre.sons.actif !== false : true };
+    fr.srcdoc = pageOrigami(propre, { persistance: false, depart: vueApercu.ecran === "accueil" ? null : vueApercu });
+    racineOmbre.appendChild(fr); cadrerOrigami();
+    return;
+  }
   const style = document.createElement("style"); style.textContent = PLAYER_CSS + CHAMPION_CSS + CAS_CSS;
   const hote = document.createElement("div");
   racineOmbre.appendChild(style); racineOmbre.appendChild(hote);
@@ -1614,10 +1689,12 @@ function majSelecteurVue() {
     const nc = casValides().length;
     opt("accueil", "Écran d'accueil");
     for (let i = 0; i < nc; i++) opt("c" + i, "Cas " + (i + 1));
+    if (estOrigami(cfg) && cfg.origami.vol !== false) for (let i = 0; i < nc; i++) opt("v" + i, "Vol de l'avion, cas " + (i + 1));
     for (let i = 0; i < nc; i++) opt("r" + i, "Fiche résultat du cas " + (i + 1));
     if (nc) opt("fin", "Écran de bilan");
-    if ((vueApercu.ecran === "cas" || vueApercu.ecran === "resultat") && vueApercu.index >= nc) vueApercu = { ecran: "accueil" };
-    s.value = vueApercu.ecran === "cas" ? "c" + vueApercu.index : vueApercu.ecran === "resultat" ? "r" + vueApercu.index : vueApercu.ecran;
+    if ((vueApercu.ecran === "cas" || vueApercu.ecran === "resultat" || vueApercu.ecran === "vol") && vueApercu.index >= nc) vueApercu = { ecran: "accueil" };
+    if (vueApercu.ecran === "vol" && !(estOrigami(cfg) && cfg.origami.vol !== false)) vueApercu = { ecran: "accueil" };
+    s.value = vueApercu.ecran === "cas" ? "c" + vueApercu.index : vueApercu.ecran === "resultat" ? "r" + vueApercu.index : vueApercu.ecran === "vol" ? "v" + vueApercu.index : vueApercu.ecran;
     return;
   }
   opt("accueil", "Écran d'accueil");
@@ -1628,7 +1705,7 @@ function majSelecteurVue() {
 }
 function choisirVue(v) {
   if (cfg.jeu === "champion") vueApercu = { ecran: v };
-  else if (cfg.jeu === "cas") vueApercu = v === "fin" || v === "accueil" ? { ecran: v } : { ecran: v[0] === "r" ? "resultat" : "cas", index: Number(v.slice(1)) };
+  else if (cfg.jeu === "cas") vueApercu = v === "fin" || v === "accueil" ? { ecran: v } : { ecran: v[0] === "r" ? "resultat" : v[0] === "v" ? "vol" : "cas", index: Number(v.slice(1)) };
   else vueApercu = v === "fin" ? { ecran: "fin" } : v === "accueil" ? { ecran: "accueil" } : { ecran: "question", index: Number(v.slice(1)) };
   majSelecteurVue(); monterApercu();
 }
@@ -2088,6 +2165,11 @@ const ACCROCHES_EXEMPLE = {
   champion: "Dix questions pour comprendre comment on apprend, et comment on oublie.",
   cas: "Cinq situations de travail pour appliquer ce qu'on sait de la mémoire."
 };
+function majHabillage() {
+  const og = cfg.jeu === "cas" && cfg.habillage !== "standard";
+  document.querySelectorAll(".hors-origami").forEach((e) => { e.hidden = og; });
+  document.querySelectorAll(".og-zone").forEach((e) => { e.hidden = !og; });
+}
 function majTypeJeu() {
   vueApercu = { ecran: "accueil" };
   /* Édition d'exemple : l'accroche suit le type de jeu tant que l'auteur ne l'a pas réécrite. */
@@ -2096,7 +2178,7 @@ function majTypeJeu() {
     if ($("f-soustitre")) $("f-soustitre").value = cfg.meta.sousTitre;
   }
   document.querySelectorAll("[data-jeu]").forEach((e) => { e.hidden = e.dataset.jeu.split(" ").indexOf(cfg.jeu) < 0; });
-  rendreQuestions(null); rendreTrouve(null); rendreCas(null); rendreSons();
+  rendreQuestions(null); rendreTrouve(null); rendreCas(null); rendreSons(); majHabillage();
 }
 
 /* ---------- import Excel / CSV ---------- */
@@ -2407,6 +2489,7 @@ function surSaisie(e) {
     if (t.type === "color") { const h = document.querySelector('[data-hex="' + t.dataset.c + '"]'); if (h) h.value = String(v).toUpperCase(); }
     if (t.dataset.c === "meta.titre") cfg.meta.exemple = false;
     if (t.dataset.c === "jeu") majTypeJeu();
+    if (t.dataset.c === "habillage" || t.dataset.c === "origami.vol") { majHabillage(); majSelecteurVue(); }
     apresModif();
     return;
   }
