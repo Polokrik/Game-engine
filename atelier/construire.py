@@ -71,7 +71,16 @@ def origami_js():
     mimes = {".webp": "image/webp", ".woff2": "font/woff2"}
     fichiers = {f.stem: "data:" + mimes[f.suffix] + ";base64," + base64.b64encode(f.read_bytes()).decode()
                 for f in sorted(d.iterdir()) if f.suffix in mimes}
+    uri = lambda f: "data:" + mimes[f.suffix] + ";base64," + base64.b64encode(f.read_bytes()).decode()
+    # une mascotte = un dossier : fiche.json, perso.webp et, si possible, couverture.webp ; le renard reste en tête du menu
+    mascottes = {}
+    for m in sorted((d / "mascottes").iterdir(), key=lambda m: (m.name != "renard", m.name)):
+        if not (m / "fiche.json").exists():
+            continue
+        mascottes[m.name] = dict(json.loads((m / "fiche.json").read_text(encoding="utf-8")), perso=uri(m / "perso.webp"),
+                                 couverture=uri(m / "couverture.webp") if (m / "couverture.webp").exists() else "")
     o = {
+        "mascottes": mascottes,
         "css": (ici / "src" / "origami.css").read_text(encoding="utf-8"),
         "js": (ici / "src" / "origami-jeu.js").read_text(encoding="utf-8"),  # ne doit pas contenir de balise de fin de script
         "icones": json.loads((d / "icones.json").read_text(encoding="utf-8")),

@@ -334,11 +334,12 @@ function cover() {
       ${end ? `<button class="how" data-do="play">Mon bilan</button>` : `<button class="how" data-do="guide">${icon("HelpCircle", 19)}Comment jouer ?</button>`}</div>
       <div class="duration">${resume ? `Lettre ${S.i + 1} sur ${N}${mi().place ? " · " + mi().place : ""}` : end ? `Dernier score · ${sum()} / ${MAXI}` : `${N} lettre${N > 1 ? "s" : ""} &nbsp;·&nbsp; ${duree()}`}</div>
     </div>
+    ${OPT.sansCouverture ? art("renard", "heros") : ""}
   </section>`;
 }
 function render(to = S.phase) {
   if (inFlight) { inFlight.destroy(); inFlight = null; }
-  busy = false; screen = to; game.className = "page-" + screen;
+  busy = false; screen = to; game.className = "page-" + screen + (OPT.sansCouverture ? " sans-couverture" : "");
   drawHUD();
   stage.innerHTML = !N ? `<section class="paper ending"><h2>Aucun cas à jouer</h2><p>Ajoutez au moins un cas complet dans l’Atelier : une situation, deux propositions, au moins une juste et une fausse.</p></section>`
     : screen === "home" ? cover() : screen === "desk" ? desk() : screen === "flight" ? flightHTML() : screen === "receipt" ? receipt() : finishHTML();
@@ -494,7 +495,7 @@ function book(id) {
   modal("Carnet de voyage", `<div class="booknav"><span>${count} / ${N} lettres</span>${OGO.vol === false ? "" : `<span>${art("grue")}${S.gold.length} / ${N}</span>`}<button class="hint" data-do="guide">${icon("HelpCircle", 18)}Règles du jeu</button></div>
  ${count ? arr(count).map((i) => note(i, id === i)).join("") : '<p class="empty">Chaque lettre livrée ajoute ici une règle et un exemple où la situation change.</p>'}
  <details class="entry"><summary>${icon("Info", 19)}<span>Crédits</span>${icon("ChevronDown", 19)}</summary>
- <p>Direction artistique en origami. Illustrations générées par IA. Typographies Fraunces, DM Sans, Caveat et pictogrammes Lucide. <button data-do="credits" class="link">Licences</button></p></details>`, true);
+ <p>Direction artistique en origami. ${OGO.mascotte === "perso" ? "Décor généré par IA, mascotte fournie par l’auteur du jeu." : "Illustrations générées par IA."} Typographies Fraunces, DM Sans, Caveat et pictogrammes Lucide. <button data-do="credits" class="link">Licences</button></p></details>`, true);
   const opened = dlg.querySelector(".entry[open]"); if (opened) opened.scrollIntoView({ block: "nearest" });
 }
 function closeModal() { if (dlg.open) dlg.close(); }
